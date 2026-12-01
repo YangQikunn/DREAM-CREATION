@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133d45"><title>云海打捞站 · 游戏中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4d8;background:radial-gradient(ellipse at top,#285763,#102b32 75%);font:16px/1.45 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(100%,650px);padding:10px 14px 14px}header,.stats,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:8px}h1{font-size:clamp(20px,4vw,28px);margin:0;letter-spacing:.08em}a{color:#d4e6dc;text-underline-offset:4px}.stats{border:1px solid #688a88;background:#163e43;border-radius:12px 12px 0 0;padding:7px 14px;font-variant-numeric:tabular-nums}.stats b{color:#ffe09b}.stage{position:relative;overflow:hidden;border-radius:0 0 14px 14px;background:#8dbbbb}canvas{display:block;width:100%;height:min(62svh,590px);touch-action:manipulation;cursor:crosshair}.panel{position:absolute;inset:0;display:grid;place-items:center;background:#102d3640}.panel[hidden]{display:none}.sheet{width:min(86%,350px);background:#fff4da;color:#263e3f;border:2px solid #28474a;border-radius:12px;padding:clamp(14px,3vw,26px);box-shadow:5px 6px 0 #183b4355}.sheet small{letter-spacing:.16em;color:#866038;font-weight:bold}.sheet h2{margin:4px 0;font-size:28px}.sheet p{margin:8px 0 16px}button{font:inherit;font-weight:750;color:#163c40;background:#ffce78;border:1px solid #755126;border-radius:8px;cursor:pointer;padding:9px 20px}button:disabled{opacity:.55}footer{padding:9px 0}footer span{color:#cce0da;font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid #ef893b;outline-offset:2px}@media(max-height:480px){canvas{height:54svh}.sheet{padding:8px 14px}.sheet h2{font-size:20px}.sheet p{margin:3px 0}}
+</style>
+</head>
+<body><main><header><h1>云海打捞站</h1><a href="../">返回游戏中心</a></header>
+<div class="stats"><span>货款 <b id="score">0</b></span><span>剩余 <b id="time">60</b> 秒</span><span>纪录 <b id="best">0</b></span></div>
+<div class="stage"><canvas id="sea" aria-label="飞艇下方的打捞区，瞄准货物后点击或按空格放钩"></canvas>
+<div class="panel" id="panel"><div class="sheet"><small>CLOUD SALVAGE</small><h2 id="title">机械师，准备放钩</h2><p id="message">吊钩对准货物时点一下。信袋轻、回收快，金边急件值钱，旧引擎最沉。60 秒内，看看你能收回多少货款。</p><button id="start">开始打捞</button></div></div></div>
+<footer><span>点海面或按空格放钩 · 自动收绳</span><button id="cast" disabled>放钩</button></footer></main>
+<script src="salvage.js"></script></body></html>

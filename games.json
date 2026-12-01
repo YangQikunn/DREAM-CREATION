@@ -1,5 +1,14 @@
 [
   {
+    "title": "云海打捞站",
+    "genre": "限时打捞",
+    "blurb": "帮红砖机械师掌舵飞艇，看准时机下钩，在云海里捞回失落的货物。",
+    "url": "cloud-salvage/",
+    "cover": "assets/mechanic.png",
+    "theme": "sky",
+    "word": "CLOUD SALVAGE"
+  },
+  {
     "title": "云上邮路",
     "genre": "3D 平台跳跃",
     "blurb": "选择投递员，跳过浮岛，把信送往风车草甸。",
