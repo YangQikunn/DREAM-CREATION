@@ -1,7 +1,5 @@
 name: Publish Sky Post
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,8 +19,8 @@ jobs:
       - name: Prepare game files
         run: |
           mkdir public
-          cp index.html style.css game.js public/
-          cp -r assets neon-brawl public/
+          git archive HEAD | tar -x -C public
+          rm -rf public/.github
       - uses: actions/configure-pages@v5
         with:
           enablement: true
