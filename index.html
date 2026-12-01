@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#b9e8e9"><title>云上邮路 · Sky Post</title><link rel="stylesheet" href="style.css"></head>
-<body><main id="game"><canvas id="scene" aria-label="浮岛邮路三维游戏场景"></canvas>
-<header><div class="brand"><span class="mark">✉</span><span>SKY POST</span></div><button id="sound" class="pill" aria-label="切换音效" aria-pressed="true">♫　音效开</button></header>
-<section id="menu"><div class="tag"><i></i> FLOATING ISLANDS</div><h1>云上<span>邮路</span></h1><p class="sub">一场穿越浮岛的 3D 投递冒险</p>
-<div class="pick"><span>选择投递员</span><div id="roles" role="group" aria-label="选择投递员"></div></div>
-<button id="start" class="primary"><b>▶</b> 开始投递</button></section>
-<div id="caption"><i></i> 风车草甸 <small>WINDMILL MEADOW</small></div>
-<div id="hud" hidden><b>风车草甸</b><span id="score"></span><span id="lives"></span><button class="pill" id="pause" aria-label="暂停游戏">Ⅱ</button></div>
-<footer><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动　 <kbd>空格</kbd> 跳跃</span><a class="post" style="color:inherit" href="neon-brawl/index.html">像素街机 · 霓虹双拳</a></footer>
-<div id="touch" hidden><div class="pad"><button data-key="KeyW" aria-label="向远处">▲</button><button data-key="KeyA" aria-label="向左">◀</button><button data-key="KeyS" aria-label="向近处">▼</button><button data-key="KeyD" aria-label="向右">▶</button></div><button data-key="Space">跳跃</button></div>
-<dialog id="modal"><div class="mark">✉</div><h2 id="modalTitle"></h2><p id="message"></p><button class="primary" id="resume"></button><button id="home" class="pill">回到出发站</button></dialog>
-</main><script src="game.js"></script></body></html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏中心 · YangQikunn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#19251f;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px clamp(20px,5vw,68px) 64px}header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfc5b9;padding:6px 0 18px}header b{letter-spacing:.12em}a{color:inherit}h1{font-size:clamp(48px,8vw,92px);letter-spacing:-.06em;line-height:1.15;margin:58px 0 28px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}.card{text-decoration:none;background:#fffdf7;border:1px solid #c6cbbf;border-radius:16px;overflow:hidden}.card:hover,.card:focus-visible{outline:3px solid #45664b}.art{height:210px;display:flex;align-items:flex-end;padding:20px;position:relative;overflow:hidden;background:#98d5ce;color:#123f40}.art img{position:absolute;height:100%;width:65%;object-fit:contain;right:0;top:0}.art strong{position:relative;font:bold clamp(32px,4vw,56px)/.95 system-ui;letter-spacing:-.07em;max-width:50%}.neon{color:#affff4;background:repeating-linear-gradient(0deg,transparent 0 5px,#07052055 6px),linear-gradient(140deg,#171337 35%,#672469 75%,#ff537e)}.neon strong{text-shadow:3px 3px #ca3984}.info{padding:20px 24px}.info small{color:#52645b}.info h2{margin:4px 0;font-size:28px}.info p{margin:4px 0 16px}.play{font-weight:700}footer{border:0;border-top:1px solid #bfc5b9;margin-top:48px;color:#566159}
+</style><main><header><b>YangQikunn / Arcade</b><a href="https://github.com/YangQikunn/DREAM-CREATION">GitHub ↗</a></header><h1>游戏中心</h1><section aria-label="游戏目录" id="games"></section><footer>YangQikunn · 网页游戏收藏</footer></main><script type="module">
+const grid=document.querySelector('#games');
+function element(tag,value,className){const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node}
+try{
+ const response=await fetch('games.json');if(!response.ok)throw Error();
+ for(const game of await response.json()){
+  const card=element('a','','card');card.href=game.url;
+  const art=element('div','','art '+(game.theme||''));art.setAttribute('aria-hidden','true');
+  if(game.cover){const img=document.createElement('img');img.src=game.cover;img.alt='';art.append(img)}
+  art.append(element('strong',game.word||game.title));
+  const info=element('div','','info');info.append(element('small',game.genre),element('h2',game.title),element('p',game.blurb),element('span','开始游戏 ↗','play'));
+  card.append(art,info);grid.append(card)
+ }
+}catch{grid.textContent='目录加载失败，请刷新页面。'}
+</script></html>

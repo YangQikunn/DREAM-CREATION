@@ -1,0 +1,19 @@
+[
+  {
+    "title": "云上邮路",
+    "genre": "3D 平台跳跃",
+    "blurb": "选择投递员，跳过浮岛，把信送往风车草甸。",
+    "url": "sky-post.html",
+    "cover": "assets/courier.png",
+    "theme": "sky",
+    "word": "SKY POST"
+  },
+  {
+    "title": "霓虹双拳",
+    "genre": "像素动作",
+    "blurb": "走上霓虹街头，用拳脚和跳跃迎战对手。",
+    "url": "neon-brawl/",
+    "theme": "neon",
+    "word": "NEON BRAWL"
+  }
+]

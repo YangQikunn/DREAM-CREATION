@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#b9e8e9"><title>云上邮路 · Sky Post</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="game"><canvas id="scene" aria-label="浮岛邮路三维游戏场景"></canvas>
+<header><div class="brand"><span class="mark">✉</span><span>SKY POST</span></div><button id="sound" class="pill" aria-label="切换音效" aria-pressed="true">♫　音效开</button></header>
+<section id="menu"><div class="tag"><i></i> FLOATING ISLANDS</div><h1>云上<span>邮路</span></h1><p class="sub">一场穿越浮岛的 3D 投递冒险</p>
+<div class="pick"><span>选择投递员</span><div id="roles" role="group" aria-label="选择投递员"></div></div>
+<button id="start" class="primary"><b>▶</b> 开始投递</button></section>
+<div id="caption"><i></i> 风车草甸 <small>WINDMILL MEADOW</small></div>
+<div id="hud" hidden><b>风车草甸</b><span id="score"></span><span id="lives"></span><button class="pill" id="pause" aria-label="暂停游戏">Ⅱ</button></div>
+<footer><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动　 <kbd>空格</kbd> 跳跃</span><a class="post" style="color:inherit" href="./">返回游戏中心</a></footer>
+<div id="touch" hidden><div class="pad"><button data-key="KeyW" aria-label="向远处">▲</button><button data-key="KeyA" aria-label="向左">◀</button><button data-key="KeyS" aria-label="向近处">▼</button><button data-key="KeyD" aria-label="向右">▶</button></div><button data-key="Space">跳跃</button></div>
+<dialog id="modal"><div class="mark">✉</div><h2 id="modalTitle"></h2><p id="message"></p><button class="primary" id="resume"></button><button id="home" class="pill">回到出发站</button></dialog>
+</main><script src="game.js"></script></body></html>
