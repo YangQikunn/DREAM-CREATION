@@ -1,10 +1,10 @@
 [
   {
     "title": "云海打捞站",
-    "genre": "限时打捞",
+    "genre": "3D 飞艇打捞",
     "blurb": "帮红砖机械师掌舵飞艇，看准时机下钩，在云海里捞回失落的货物。",
     "url": "cloud-salvage/",
-    "cover": "assets/mechanic.png",
+    "cover": "cloud-salvage/cover.jpg",
     "theme": "sky",
     "word": "CLOUD SALVAGE"
   },
