@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#253d35"><title>老师，我没事 · 数学自习</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><header><a href="../" aria-label="返回游戏中心">↖ <span>游戏中心</span></a><h1>老师，我没事<span class="period">。</span></h1><nav><button id="mute" aria-pressed="false">声音 开</button><button id="restart">↻ 重开</button></nav></header>
+<section class="stage"><canvas aria-label="靠过道的课桌、袋子和正在板书的数学老师"></canvas>
+<div class="hud" hidden><div class="timer"><small>距下课</small><b id="clock">01:30</b></div><div class="sense"><small>怀疑程度</small><div class="track"><i id="meter"></i></div></div></div>
+<div class="caption" hidden></div>
+<div class="sheet"><div class="rule"></div><small id="subject">数学课堂　/　第三节</small><h2 id="title">老师，<br>我没事。</h2><p id="message">离下课还有九十秒。趁老师写板书、班里有声音时，把这袋麻烦解决掉。</p><button id="start" disabled>上课 <span>→</span></button></div>
+</section><footer><span class="signal"></span><span id="hint">等候上课</span><button id="hold" disabled><kbd>SPACE</kbd><span>按住用力</span></button></footer></main>
+<script src="../cloud-salvage/three.min.js"></script><script type="module" src="./main.js"></script></body></html>
