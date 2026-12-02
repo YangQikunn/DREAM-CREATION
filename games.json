@@ -1,5 +1,14 @@
 [
   {
+    "title": "书呆子大战僵尸",
+    "genre": "3D 图书馆防守",
+    "blurb": "守住午夜图书馆的三条长廊，用学分强化精装书，抵御五波僵尸。",
+    "url": "nerd-vs-zombies/",
+    "cover": "nerd-vs-zombies/cover.jpg",
+    "theme": "neon",
+    "word": "MIDNIGHT LIBRARY"
+  },
+  {
     "title": "云海打捞站",
     "genre": "3D 飞艇打捞",
     "blurb": "帮红砖机械师掌舵飞艇，看准时机下钩，在云海里捞回失落的货物。",
