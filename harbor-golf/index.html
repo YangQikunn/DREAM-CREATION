@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ed"><title>海岬高尔夫 · Harbor Golf</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><a href="../" class="back">‹ 游戏中心</a><h1>海岬高尔夫</h1><button id="sound" aria-pressed="false">声音关</button></header>
+<section class="course" aria-label="三维球场"><canvas id="view" aria-label="海岸球场、球手与球洞"></canvas>
+<div class="hud"><div><small id="number">HOLE 01 / 03</small><strong id="holeName">灯塔草坪</strong></div><div class="figures"><span>标准杆 <b id="par">2</b></span><span>本洞 <b id="count">0</b> 杆</span></div></div>
+<section class="card" id="card"><small id="eyebrow">HARBOR GOLF CLUB</small><h2 id="title">海岸三洞</h2><p id="note">从灯塔下的草坪出发，穿过金沙湾，沿海堤推向最后一面旗。</p><div id="results"></div><button id="next">前往发球点</button></section>
+<div id="status" role="status"></div></section>
+<section class="controls" aria-label="推杆控制"><label>方向 <output id="angleText">0°</output><input id="angle" type="range" min="-180" max="180" step="1" value="0"></label><label>力度 <output id="powerText">65%</output><input id="power" type="range" min="5" max="100" step="1" value="65"></label><button id="putt" disabled>挥杆</button></section>
+<footer><span>左右键瞄准 · 上下键调力 · 空格挥杆</span><button id="camera">全场视角</button></footer>
+</main><script src="../cloud-salvage/three.min.js"></script><script src="course.js"></script><script src="scene.js"></script><script src="game.js"></script></body></html>

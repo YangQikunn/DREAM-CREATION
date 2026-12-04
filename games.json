@@ -1,5 +1,14 @@
 [
   {
+    "title": "海岬高尔夫",
+    "genre": "3D 迷你高尔夫",
+    "blurb": "和日常青年一起沿着海岸推完三洞，绕开沙坑，挑战最低杆数。",
+    "url": "harbor-golf/",
+    "cover": "harbor-golf/cover.jpg",
+    "word": "HARBOR GOLF",
+    "theme": "sky"
+  },
+  {
     "title": "峡湾飞行",
     "genre": "3D 飞行体验",
     "blurb": "跟随水上飞机穿过峡湾、瀑布与山间村落。",
