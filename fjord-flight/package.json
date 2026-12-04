@@ -1,0 +1,20 @@
+{
+  "name": "fjord-flight",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tools/emit-index.mjs",
+    "capture": "node tools/capture.mjs --html index.html --refs refs --out stills --timeout 600000",
+    "video": "node tools/render-video.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.0",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

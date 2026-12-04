@@ -1,0 +1,7 @@
+node_modules/
+dist/
+stills/
+.world-check/
+refs/
+.work/
+*.mp4

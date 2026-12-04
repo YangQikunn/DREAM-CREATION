@@ -1,5 +1,14 @@
 [
   {
+    "title": "峡湾飞行",
+    "genre": "3D 飞行体验",
+    "blurb": "跟随水上飞机穿过峡湾、瀑布与山间村落。",
+    "url": "fjord-flight/",
+    "cover": "fjord-flight/media/chase.webp",
+    "theme": "sky",
+    "word": "FJORD FLIGHT"
+  },
+  {
     "title": "老师，我没事",
     "genre": "3D 课堂潜行",
     "blurb": "下课前还有九十秒。听电钻、盯粉笔，松手时记得挺直腰板。",

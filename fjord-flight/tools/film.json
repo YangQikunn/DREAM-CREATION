@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "scale": 2,
+  "segments": [
+    { "name": "01-sunrise-chase", "camera": "chase", "z": 150, "hour": 0.42, "seed": 5, "from": 0.6, "seconds": 9 },
+    { "name": "02-waterfall-spray", "camera": "spray", "z": 770, "hour": 0.62, "seed": 8, "from": 0.4, "seconds": 8.8 },
+    { "name": "03-cockpit", "camera": "cockpit", "z": 3480, "hour": 0.52, "seed": 4, "from": 0.6, "seconds": 7 },
+    { "name": "04-village", "camera": "wide", "z": 3300, "hour": 0.62, "seed": 3, "from": 0.3, "seconds": 8 },
+    { "name": "05-skim", "camera": "skim", "z": 1190, "hour": 0.43, "seed": 9, "from": 0, "seconds": 7 },
+    { "name": "06-wide-wall", "camera": "wide", "z": 1800, "hour": 0.56, "seed": 3, "from": 0.5, "seconds": 7.2 },
+    { "name": "07-farm-ledge", "camera": "wide", "z": 700, "hour": 0.62, "seed": 3, "from": 0.8, "seconds": 6 },
+    { "name": "08-into-the-mist", "camera": "chase", "z": 1330, "hour": 0.42, "seed": 9, "from": 1.2, "seconds": 7 }
+  ]
+}
