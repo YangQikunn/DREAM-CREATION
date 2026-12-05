@@ -237,3 +237,131 @@ export function drawMountain(canvas) {
     }
   });
 }
+
+function trainPostcard({path, box, oval, line, gradient, noise}) {
+  box(0,0,200,116,0,gradient(0,0,40,116,[[0,"#393852"],[.58,"#9e8494"],[1,"#d7ac98"]]),null);
+  for(let i=0;i<38;i++) oval(noise()*200,noise()*46,.65,.65,0,"#f9e1bf");
+  for(let i=0;i<16;i++){
+    const x=i*15-4, y=44+noise()*21;
+    box(x,y,14,49,0,"#626378",null);
+    for(let j=0;j<3;j++)box(x+2+j*4,y+5,1.4,3,0,"#e4cba3",null);
+  }
+  // A lit carriage waiting at the end of its platform.
+  path("M-3 38 L105 55 Q112 56 113 61 V78 L-3 89 Z","#8babb0","#53576c",1.4);
+  path("M-3 43 L105 59 L106 65 L-3 54 Z","#dfd4bc",null);
+  path("M-3 73 L112 71 V75 L-3 82 Z","#ba7779",null);
+  for(const [x,y,w,h] of [[3,47,17,19],[24,50,17,17],[46,54,14,14],[64,56,12,12],[80,59,10,10],[94,60,8,9]]){
+    box(x,y,w,h,1.3,"#f3d69c","#576270",1.1);
+    line(x+w*.56,y+1,x+w*.56,y+h-1,"#ac9e91",1);
+  }
+  path("M-2 99 L118 80 L200 80 V116 H-2 Z","#79768a",null);
+  path("M0 104 L127 82 M0 108 L133 82",null,"#e6cd9c",1.3);
+  for(const [x,y,h] of [[144,79,30],[175,82,54]]){
+    line(x,y,x,y-h,"#4f4b5c",2);
+    path(`M${x} ${y-h+2} q-1 -6 -9 -4`,null,"#4f4b5c",1.6);
+    oval(x-9,y-h,4,1.5,0,"#ffdea4");
+    oval(x-9,y-h,7,4,0,"#ffe9a832");
+  }
+  // Station clock doubles as the postmark motif.
+  oval(175,32,9,9,0,"#f7e4bc","#564e61",1.6);
+  line(175,32,173,26,"#6e5d63",1.2); line(175,32,180,30,"#6e5d63",1.2);
+}
+
+function lanePostcard({box, path, line, oval, gradient, noise}) {
+  box(0,0,200,116,0,gradient(0,0,40,116,[[0,"#315d63"],[.55,"#80a090"],[1,"#eddab0"]]),null);
+  oval(121,28,9,9,0,"#f3dea4");
+  path("M0 58 L71 66 L101 69 L122 61 L200 54 V116 H0 Z","#b1aa93",null);
+  path("M0 32 L83 59 L105 66 L104 80 L0 111 Z","#92948b","#606e6b");
+  path("M0 22 Q38 43 88 56 L107 65 L101 66 L0 39 Z","#536b6a","#496362");
+  for(let i=0;i<11;i++)line(i*9,24+i*3.78,i*9-3,37+i*2.75,"#8c9b8f",.9);
+  path("M124 62 L200 29 V111 L124 78 Z","#a39687","#62716c");
+  path("M119 64 Q162 42 200 19 V34 L121 68 Z","#485f5d","#4c625f");
+  path("M17 49 L45 58 V95 L17 102 Z","#a36959","#716e64");
+  path("M20 53 L42 60 V92 L20 98 Z",null,"#bd8670",1.4);
+  line(31,56,31,95,"#815f55",1.2);
+  for(const x of [28,35])oval(x,79,1.2,1.2,0,"#e2bf80");
+  path("M3 6 Q61 53 117 44 T199 16",null,"#4d625c");
+  for(const [x,y,s] of [[32,25,1.1],[75,43,.72],[110,44,.58],[163,32,.8]]){
+    line(x,y,x,y+5*s,"#645f50"); oval(x,y+10*s,6*s,6.7*s,0,"#e3aa75","#94765b",.85);
+    box(x-3*s,y+3.7*s,6*s,1.6*s,0,"#9a7058",null);
+    line(x,y+16*s,x,y+20*s,"#d6985e",1.15);
+  }
+  for(let i=0;i<47;i++){
+    const x=noise()*65-12, y=noise()*22-Math.max(x,0)*.17;
+    oval(x,y,4.4,2.1,noise()-.45,i%2?"#4a6c5c":"#608370");
+  }
+  for(let i=0;i<20;i++){
+    const x=50+noise()*99,y=64+noise()*41;
+    oval(x,y,1.8,1.8,0,"#f9e49135");oval(x,y,.62,.62,0,"#fbe6a0");
+  }
+  for(const [x,y,w] of [[64,99,29],[98,85,13],[93,91,21],[131,103,32],[29,111,24]])line(x,y,x+w,y-2,"#d4cab0",1.2);
+}
+
+function tidePostcard({box, path, line, oval, gradient}) {
+  box(0,0,200,116,0,gradient(0,0,10,72,[[0,"#83c2cf"],[1,"#f5dcc0"]]),null);
+  oval(57,31,12,12,0,"#ffeac3");
+  path("M0 62 Q40 56 72 59 T133 58 T201 54 V116 H0 Z","#68a8aa",null);
+  path("M0 73 Q48 61 81 70 T164 65 T201 68 V116 H0 Z","#86c1b8",null);
+  path("M0 88 Q36 72 67 85 T145 82 T201 78 V116 H0 Z","#efcfac",null);
+  path("M0 86 Q34 72 66 83 T145 80 T201 76",null,"#f7eee0",2.7);
+  for(const [x,y] of [[10,67],[37,76],[63,65],[91,75],[109,63],[158,70],[182,62]])path(`M${x} ${y} q6 1 15 -1`,null,"#daeee0",1.1);
+  // Folded envelope with a small wax seal and a shell in the foreground.
+  path("M96 83 L150 71 L161 96 L106 108 Z","#e9c09b","#a87f69");
+  path("M95 80 L149 68 L160 93 L105 105 Z","#fff1ce","#b49177",1.2);
+  path("M97 81 L129 88 L148 70 M106 102 L121 86 M157 92 L139 82",null,"#bd977a",1.05);
+  oval(130,87,3.2,3.2,0,"#d09284","#ab796c",.7);
+  path("M38 101 Q24 96 29 89 Q31 86 34 88 Q37 82 41 86 Q47 82 48 87 Q55 86 54 91 Q59 92 54 96 L42 104 Z","#e8b29c","#b38673");
+  for(const x of [30,35,41,47,53])line(41,101,x,89,"#f6d1b7",.9);
+  for(const [x,y] of [[131,32],[147,23],[109,41]])path(`M${x} ${y} q4 -2 7 2 q3 -5 7 -5`,null,"#6b8d95",1.35);
+}
+
+function bakeryPostcard({c,box, path, line, oval, gradient, noise}) {
+  box(0,0,200,116,0,gradient(0,0,188,116,[[0,"#f2d8c4"],[1,"#fbeaca"]]),null);
+  // Gingham cloth, with alternating darker squares underneath the plate.
+  for(let x=0;x<200;x+=19)box(x,0,7,116,0,"#d28d862c",null);
+  for(let y=0;y<116;y+=19)box(0,y,200,7,0,"#cc857f2e",null);
+  oval(101,91,65,14,0,"#c69f9377");
+  oval(101,87,65,14,0,"#bbc8ba","#9ba896");
+  oval(101,86,58,10.5,0,"#ebedda","#a1b2a1");
+  path("M54 56 L106 39 L148 54 L143 83 L100 93 L56 82 Z","#dba977","#ba8868");
+  path("M55 64 L101 77 L146 63 L145 74 L101 85 L56 73 Z","#fff0d6","#d5ac92",.7);
+  for(const [x,y] of [[66,71],[80,75],[94,79],[110,78],[123,74],[135,71]])oval(x,y,3.6,2.3,0,"#d77972");
+  path("M53 54 L105 36 L149 52 L147 59 Q144 64 139 62 L105 72 Q101 77 96 72 L59 62 Q53 62 53 54 Z","#fff3dc","#d7b296");
+  function berry(x,y,angle,s) {
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(s,s);
+    path("M0 8 Q-12 -3 -7 -9 Q-2 -14 0 -10 Q5 -14 9 -8 Q12 -1 0 8 Z","#cb655e","#af6355");
+    path("M0 -8 L-6 -11 L-2 -12 L-3 -16 L1 -12 L6 -15 L4 -11 L8 -10 Z","#83996e","#72875f",.7);
+    for(const [dx,dy] of [[-5,-6],[2,-6],[-2,-2],[4,-2],[0,3]])line(dx,dy,dx-.3,dy+1.1,"#f7d9a6",.9);
+    c.restore();
+  }
+  berry(86,51,-.32,.9);berry(103,42,.17,.83);berry(121,50,.39,.92);
+  for(let i=0;i<23;i++){const x=38+noise()*124,y=93+noise()*10;oval(x,y,.7,.5,0,"#bb926e");}
+}
+
+function encorePostcard({box, path, line, oval, gradient, noise}) {
+  box(0,0,200,116,0,gradient(50,0,170,116,[[0,"#6a455d"],[.55,"#a27685"],[1,"#d2ac9d"]]),null);
+  path("M0 0 H38 Q29 32 11 63 Q18 81 19 116 H0 Z","#81475b","#704157");
+  path("M200 0 H166 Q170 33 191 66 Q180 86 181 116 H200 Z","#995a6c","#804959");
+  for(const [x,w] of [[8,11],[19,15],[183,-9],[194,-13]])path(`M${x} 0 q${w} 25 ${w*.08} 52`,null,"#c38b90",.9);
+  for(let i=0;i<37;i++)oval(17+noise()*165,noise()*88,1.2,.75,-.8,"#e7c8a081");
+  path("M52 34 L79 44 L117 105 L108 110 Z","#dfb69b","#aa837d");
+  path("M108 108 L73 39 L133 36 L149 48 Z","#f2ceb5","#b59283");
+  for(const [x,y] of [[64,45],[78,32],[92,36],[107,24],[121,42],[137,35],[143,52]]){
+    line(109,94,x,y,"#859478",1.8);
+    oval(x+3,y+13,3,6,-.7,"#9baa8a");
+  }
+  for(const [x,y,s,color] of [[65,44,.8,"#c391a5"],[77,32,1,"#e7aaa7"],[92,38,.88,"#f2d8a6"],[106,24,.9,"#deabb9"],[121,40,1.02,"#e4a0a7"],[137,33,.74,"#efceae"],[145,49,.82,"#c38ca3"]]){
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;oval(x+Math.cos(a)*4*s,y+Math.sin(a)*4*s,5.4*s,3.8*s,a+.12,color,"#ae8489",.55);}
+    oval(x,y,3.2*s,3*s,0,"#eac79b","#bd9b85",.6);
+  }
+  path("M55 48 Q78 65 88 56 L111 92 L126 59 Q137 67 150 53 L113 110 L104 113 Z","#efd0b6","#b49183");
+  path("M111 90 Q95 79 94 85 Q93 90 108 92 Q120 79 124 84 Q126 89 111 92 L119 102 M109 93 L101 103",null,"#ab6c7c",2.6);
+}
+
+const postcardScenes = {train: trainPostcard, lane: lanePostcard, tide: tidePostcard, bakery: bakeryPostcard, encore: encorePostcard};
+
+export function drawOrderCard(canvas, id) {
+  const scene = postcardScenes[id];
+  if (!scene) return drawMountain(canvas);
+  illustration(canvas,200,116,scene);
+}

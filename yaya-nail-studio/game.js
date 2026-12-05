@@ -1,10 +1,13 @@
-import { colors, patterns, charms, fingerNames, owner, blankNail, orders } from './catalog.js'
+import { colors, patterns, charms, fingerNames, owner, blankNail, orders, patternGroups, charmGroups } from './catalog.js'
 import { drawNail, drawHand, drawCharm, fingers, nailPath } from './art.js'
-import { drawStorefront, drawMountain } from './scenery.js'
+import { drawStorefront, drawOrderCard } from './scenery.js'
 import { icon } from './icons.js'
 
 const $ = id => document.getElementById(id)
-const order = orders[0]
+let order = orders[0]
+let visit=null, paperId='plain'
+import { completed, mastered, available, nextOrder, revisit, visitCount, settle, papers } from './journal.js'
+const requirements=()=>visit?[...order.rules,visit.rule]:order.rules
 let nails, selected, history, mode, tab, color, chosenCharm, gesture, name
 const app = $('app')
 const dialog = $('dialog')
@@ -13,7 +16,7 @@ const current = () => nails[selected]
 const portrait = (pose,alt) => '<div class="portrait"><img src="'+owner[pose]+'" alt="'+alt+'"></div>'
 const button = (id,label,kind='soft',symbol='') => '<button class="'+kind+'" id="'+id+'">'+(symbol?icon(symbol):'')+label+'</button>'
 const swatchRack = () => colors.map(c=>'<div class="rack-item"><i class="bottle" style="--polish:'+c.hex+'"><b></b></i><small>'+c.name+'</small></div>').join('')
-const ruleRows = () => order.rules.map(rule=>{const r=rule(nails);return '<li class="'+(r.ok?'met':'')+'"><i>'+(r.ok?'✓':'')+'</i>'+r.text+'<strong>'+r.progress+'</strong></li>'}).join('')
+const ruleRows = () => requirements().map(rule=>{const r=rule(nails);return '<li class="'+(r.ok?'met':'')+'"><i>'+(r.ok?'✓':'')+'</i>'+r.text+'<strong>'+r.progress+'</strong></li>'}).join('')
 let toastTimer
 function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2000)}
 function modal(title,body,actions){
@@ -23,19 +26,36 @@ function modal(title,body,actions){
 }
 $('brand-flower').innerHTML=icon('flower',29)
 $('guide').innerHTML=icon('help',17)+'玩法指南'
-$('guide').onclick=()=>modal('玩法指南','<ol class="guide-list"><li>选择「开始营业」领取客人的委托，或从「自由创作」开始。</li><li>轻点手上的甲面，在放大区拖刷甲油，也可以一键铺色。</li><li>在下方选择花纹或饰品。把饰品拖上甲面，再拖动即可调整位置。</li><li>交单或拍照，为作品取名，保存成品卡。</li></ol>',[['知道啦']])
+$('guide').onclick=()=>modal('玩法指南','<ol class="guide-list"><li>选择「开始营业」继续下一张订单，也可以在客人明信片里选择已解锁的关卡。</li><li>轻点手上的甲面，在放大区拖刷甲油，也可以一键铺色。</li><li>在下方选择花纹或饰品。把饰品拖上甲面，再拖动即可调整位置。</li><li>每位新客人会送一款作品卡纸。满足加分心愿能拿到金色花章；交过第一单后，每天可再接一次熟客回访。</li></ol>',[['知道啦']])
 function home(){
+  order=nextOrder();visit=null
+  const done=orders.filter(completed).length, gold=orders.filter(mastered).length
+  const daily=revisit()
   app.className='home'
   app.innerHTML='<section class="hero"><div class="hero-copy"><div class="welcome-tag">'+icon('shop',17)+'街角工作室</div><div class="hero-title"><h1>雅雅美甲店</h1><i>✦</i></div><p class="script">Yaya’s Nail Atelier</p><p class="invite">推开小店的门，为客人的小心愿，<br>调出一抹专属的指尖色彩。</p><div class="hero-actions">'+button('start','开始营业','primary','shop')+button('free','自由创作','outline','brush')+'</div></div><div class="shop-picture"><canvas id="scene" width="1240" height="790" aria-hidden="true"></canvas><img class="host" src="'+owner.home+'" alt="店主雅雅挥手欢迎"><span class="owner-label">店主 · 雅雅</span></div></section>'+
-  '<div class="section-title"><span>'+icon('spark',19)+'店内手记</span><i></i></div><div class="home-cards"><article class="ticket"><div class="card-title">'+icon('note',18)+'今日订单</div><div class="order-teaser"><div class="postcard"><canvas id="mountain" width="400" height="232" aria-label="夜色中的滑雪场"></canvas></div><div><h2>'+order.title+'</h2><p>冰蓝底色 · 银星点缀</p></div></div><div class="perfs"></div></article><article class="supplies"><div class="card-title">'+icon('palette',18)+'店内色卡</div><div class="rack">'+swatchRack()+'</div></article></div>'
-  drawStorefront($('scene'));drawMountain($('mountain'))
+  '<div class="section-title"><span>'+icon('spark',19)+'店内手记</span><i></i></div><div class="home-cards"><article class="ticket"><div class="card-title">'+icon('note',18)+'推荐订单</div><div class="order-teaser"><div class="postcard"><canvas id="mountain" width="400" height="232" aria-label="推荐订单插画"></canvas></div><div><h2>'+order.title+'</h2><p>'+order.guest+'</p></div></div><div class="perfs"></div></article><article class="supplies"><div class="card-title">'+icon('palette',18)+'店内色卡</div><div class="rack">'+swatchRack()+'</div></article></div>'
+  
+  app.insertAdjacentHTML('beforeend','<section class="journal"><div class="section-title"><span>'+icon('note')+'客人明信片</span><i></i></div><p class="journal-status">已收集 '+done+' / '+orders.length+' 张 · 金色花章 '+gold+' / '+orders.length+' 枚 · 进度保存在此浏览器</p><div class="post-grid">'+orders.map((o,i)=>{
+    const state=mastered(o)?'金色花章':completed(o)?'已收藏 · 可重玩':available(o)?'可接单':'完成上一单后解锁'
+    return '<button class="order-tile" data-gold="'+(mastered(o)?'yes':'no')+'" data-order="'+o.id+'" '+(available(o)?'':'disabled')+'><canvas width="400" height="232"></canvas><strong>'+o.title+'</strong><small>'+state+'</small></button>'
+  }).join('')+'</div>'+(daily?'<div class="revisit"><div><strong>今日回访 · '+daily.order.title+'</strong><p>再为熟客做一次美甲，加上「'+daily.rule([]).text+'」。累计三个不同日期的邮戳，领取晨光邮局卡纸。</p><small>回访邮戳 '+visitCount()+' 枚</small></div>'+button('return-guest',daily.done?'今日已盖戳':'接回访单','soft')+'</div>':'')+'</section>')
+  drawStorefront($('scene'));drawOrderCard($('mountain'),order.id)
+  app.querySelectorAll('[data-order]').forEach((b,i)=>{drawOrderCard(b.querySelector('canvas'),orders[i].id);b.onclick=()=>{
+    const entry=orders[i]
+    if(!completed(entry)){begin('order',entry);return}
+    modal(entry.title,'<canvas class="letter-art" id="letter-art" width="400" height="232"></canvas><blockquote>“'+entry.reply+'”</blockquote><p>来自'+entry.guest+' · '+(mastered(entry)?'已盖金色花章':'待完成的加分心愿 · '+entry.bonus(fingerNames.map(blankNail)).text)+'</p>',[['再做一次',()=>begin('order',entry)],['合上手记']])
+    drawOrderCard($('letter-art'),entry.id)
+  }})
+  if(daily){$('return-guest').disabled=daily.done;$('return-guest').onclick=()=>begin('order',daily.order,daily)}
+
   $('start').onclick=()=>begin('order');$('free').onclick=()=>begin('free');window.scrollTo(0,0)
 }
-function begin(kind){
+function begin(kind,choice=nextOrder(),returning=null){
+  order=choice;visit=returning;paperId='plain'
   mode=kind;nails=fingerNames.map(blankNail);history=[];selected=1;tab='color';color=colors[0].hex;chosenCharm='star';gesture=null;name=kind==='order'?order.title:'我的指尖配色'
   if(kind==='free'){workspace();return}
   app.className='story'
-  app.innerHTML='<section class="story-card"><div class="character-stage">'+portrait('welcome','雅雅拿着色卡介绍订单')+'</div><div class="story-copy"><div class="card-title">'+icon('note')+'今日订单</div><h1>'+order.title+'</h1><blockquote>“'+order.request+'”</blockquote><div class="chip-row"><span>冰蓝底色</span><span>银星饰品</span></div><div class="actions">'+button('accept','接单制作','primary','brush')+button('back','返回小店')+'</div></div></section>'
+  app.innerHTML='<section class="story-card"><div class="character-stage">'+portrait('welcome','雅雅拿着色卡介绍订单')+'</div><div class="story-copy"><div class="card-title">'+icon('note')+(visit?'熟客回访':order.guest)+'</div><h1>'+order.title+'</h1><blockquote>“'+order.request+'”</blockquote>'+(visit?'<p class="daily-note">今天还想要「'+visit.rule(nails).text+'」。</p>':'')+'<div class="chip-row"><span>加分心愿 · '+order.bonus(nails).text+'</span></div><p class="prize-note">首次交单可得「'+order.theme+'」作品卡纸。</p><div class="actions">'+button('accept','接单制作','primary','brush')+button('back','返回小店')+'</div></div></section>'
   $('accept').onclick=workspace;$('back').onclick=home;window.scrollTo(0,0)
 }
 function workspace(){
@@ -61,10 +81,11 @@ function toolBody(){
     body.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{color=b.dataset.color;refresh()})
     $('fill').onclick=()=>{const n=current();if(n.base!==color||n.strokes.length){remember();n.base=n.finished=color;n.strokes=[];refresh()}}
   }else if(tab==='pattern'){
-    body.innerHTML='<div class="choices">'+Object.entries(patterns).map(([k,v])=>'<button data-pattern="'+k+'"><i class="pattern-sample '+k+'"></i>'+v+'</button>').join('')+'<button data-pattern="">无花纹</button></div>'
+    body.innerHTML='<div class="choices">'+Object.entries(patternGroups).map(([group,keys])=>'<div class="material-group"><small>'+group+'</small>'+keys.map(k=>'<button data-pattern="'+k+'"><canvas width="40" height="50"></canvas>'+patterns[k]+'</button>').join('')+'</div>').join('')+'<button data-pattern="">无花纹</button></div>'
+    body.querySelectorAll('[data-pattern] canvas').forEach(c=>{const ctx=c.getContext('2d');ctx.translate(20,25);ctx.scale(.31,.31);drawNail(ctx,{...blankNail(),base:colors[3].hex,pattern:c.parentElement.dataset.pattern})})
     body.querySelectorAll('[data-pattern]').forEach(b=>b.onclick=()=>{const p=b.dataset.pattern||null;if(current().pattern!==p){remember();current().pattern=p;refresh()}})
   }else{
-    body.innerHTML='<div class="choices">'+Object.entries(charms).map(([k,v])=>'<button class="charm" data-charm="'+k+'"><canvas width="60" height="60"></canvas>'+v+'</button>').join('')+'</div>'
+    body.innerHTML='<div class="choices">'+Object.entries(charmGroups).map(([group,keys])=>'<div class="material-group"><small>'+group+'</small>'+keys.map(k=>'<button class="charm" data-charm="'+k+'"><canvas width="60" height="60"></canvas>'+charms[k]+'</button>').join('')+'</div>').join('')+'</div>'
     body.querySelectorAll('[data-charm]').forEach(b=>{
       const ctx=b.querySelector('canvas').getContext('2d');ctx.translate(30,30);ctx.scale(1.5,1.5);drawCharm(ctx,b.dataset.charm,0,0)
       b.onpointerdown=e=>{if(gesture||e.button!==0)return;chosenCharm=b.dataset.charm;gesture={kind:'tray',id:e.pointerId,startX:e.clientX,startY:e.clientY};b.setPointerCapture(e.pointerId);refresh()}
@@ -79,7 +100,7 @@ function refresh(){
   $('undo').disabled=!history.length;$('copy').disabled=!current().finished
   $('zoom-label').textContent=fingerNames[selected]+' · 放大区'
   $('hint').textContent={color:'沿甲面拖动刷色',pattern:'轻点花纹即可试贴',charm:'拖入饰品，或点甲面放置'}[tab]
-  $('rules').innerHTML=mode==='order'?'<ul class="rules">'+ruleRows()+'</ul>':'<p>为五指自由配色，完成后拍下你的作品。</p>'
+  $('rules').innerHTML=mode==='order'?'<ul class="rules">'+ruleRows()+'</ul><p class="bonus '+(order.bonus(nails).ok?'met':'')+'">'+(order.bonus(nails).ok?'✓ ':'✧ ')+'加分心愿 · '+order.bonus(nails).text+'</p>':'<p>为五指自由配色，完成后拍下你的作品。</p>'
   render()
 }
 function render(){
@@ -179,16 +200,25 @@ function copyDialog(){
   modal('复制底色到哪一指？','<p>将'+colors.find(c=>c.hex===src).name+'铺到选中的手指。</p>',[...fingerNames.flatMap((f,i)=>i===selected?[]:[[f,()=>{remember();Object.assign(nails[i],{base:src,finished:src,strokes:[]});refresh();toast('已复制到'+f)}]]),['取消']])
 }
 function deliver(){
-  if(mode==='order'){const missing=order.rules.map(rule=>rule(nails)).filter(r=>!r.ok);if(missing.length){modal('这张订单还差一点','<ul class="guide-list">'+missing.map(r=>'<li>'+r.missing+'</li>').join('')+'</ul>',[['继续修改']]);return}}
+  if(mode==='order'){const missing=requirements().map(rule=>rule(nails)).filter(r=>!r.ok);if(missing.length){modal('这张订单还差一点','<ul class="guide-list">'+missing.map(r=>'<li>'+r.missing+'</li>').join('')+'</ul>',[['继续修改']]);return}}
+  const notes=mode==='order'?settle(order,nails,visit):[]
+  if(mode==='order')paperId=order.id
+  const choices=papers()
   app.className='result'
-  app.innerHTML='<section class="result-card"><div class="print-frame"><canvas id="photo" width="900" height="1200" aria-label="作品卡预览"></canvas></div><div class="checkout"><div class="result-top">'+portrait('done','雅雅展示完成的美甲作品')+'<div><div class="card-title">'+icon('spark',17)+(mode==='order'?'交单成功':'作品已就绪')+'</div><h1>'+(mode==='order'?'客人收到了！':'拍张作品照')+'</h1></div></div>'+(mode==='order'?'<blockquote>“'+order.reply+'”</blockquote>':'')+'<label for="name">作品名</label><input id="name" maxlength="32" autocomplete="off"><div class="actions">'+button('download','下载作品卡','primary','camera')+button('edit','回到工作台')+'</div>'+button('finish','返回小店','plain')+'</div></section>'
+  app.innerHTML='<section class="result-card"><div class="print-frame"><canvas id="photo" width="900" height="1200" aria-label="作品卡预览"></canvas></div><div class="checkout"><div class="result-top">'+portrait('done','雅雅展示完成的美甲作品')+'<div><div class="card-title">'+icon('spark',17)+(mode==='order'?'交单成功':'作品已就绪')+'</div><h1>'+(mode==='order'?'客人收到了！':'拍张作品照')+'</h1></div></div>'+(mode==='order'?'<blockquote>“'+order.reply+'”</blockquote><div class="receipt">'+notes.map(line=>'<p>'+line+'</p>').join('')+'</div>':'')+'<label for="paper">作品卡纸</label><select id="paper">'+choices.map(p=>'<option value="'+p.id+'">'+p.theme+'</option>').join('')+'</select><label for="name">作品名</label><input id="name" maxlength="32" autocomplete="off"><div class="actions">'+button('download','下载作品卡','primary','camera')+button('edit','回到工作台')+'</div>'+(mode==='order'&&!completed(nextOrder())?button('next','下一单 · '+nextOrder().title,'soft'):'')+button('finish','返回小店','plain')+'</div></section>'
+  $('paper').value=paperId;$('paper').onchange=()=>{paperId=$('paper').value;drawPhoto()}
+  if($('next'))$('next').onclick=()=>begin('order')
   $('name').value=name;$('name').oninput=()=>{name=$('name').value;drawPhoto()}
   $('edit').onclick=workspace;$('finish').onclick=home;$('download').onclick=downloadPhoto
   drawPhoto();window.scrollTo(0,0)
 }
 function drawPhoto(){
-  const ctx=$('photo').getContext('2d');const grad=ctx.createLinearGradient(0,0,900,1200);grad.addColorStop(0,'#f4e9da');grad.addColorStop(.7,'#e4d9e7');grad.addColorStop(1,'#d5c6db')
+  const ctx=$('photo').getContext('2d');const grad=ctx.createLinearGradient(0,0,900,1200);const sheet=papers().find(p=>p.id===paperId)||papers()[0];grad.addColorStop(0,sheet.paper[0]);grad.addColorStop(1,sheet.paper[1])
   ctx.fillStyle=grad;ctx.fillRect(0,0,900,1200);ctx.strokeStyle='#fff9ec';ctx.lineWidth=4;ctx.strokeRect(30,30,840,1140)
+  if(orders.some(o=>o.id===paperId)){
+    const illustration=document.createElement('canvas');illustration.width=400;illustration.height=232;drawOrderCard(illustration,paperId)
+    ctx.save();ctx.translate(715,114);ctx.rotate(.07);ctx.fillStyle='#fff9ed';ctx.fillRect(-95,-58,190,116);ctx.drawImage(illustration,-89,-52,178,104);ctx.restore()
+  }
   ctx.fillStyle='#fff9ea';for(const [x,y,s] of [[150,245,18],[737,305,13],[780,730,24],[140,825,13],[675,140,10]]){ctx.beginPath();ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x+2,y-2,x+s,y);ctx.quadraticCurveTo(x+2,y+2,x,y+s);ctx.quadraticCurveTo(x-2,y+2,x-s,y);ctx.quadraticCurveTo(x-2,y-2,x,y-s);ctx.fill()}
   ctx.save();ctx.translate(85,146);ctx.scale(1.46,1.46);drawHand(ctx,nails);ctx.restore()
   ctx.fillStyle='#504458';ctx.textAlign='center';ctx.font='bold 48px "Microsoft YaHei",sans-serif';ctx.fillText(name.trim()||'未命名作品',450,1020,740)
