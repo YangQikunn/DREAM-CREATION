@@ -7,7 +7,7 @@ export const patterns = {stripes:'细斜线', dots:'波点', french:'法式边',
 export const charms = {star:'银星', pearl:'珍珠', snow:'雪花', moon:'月牙', ticket:'车票', leaf:'绿叶', daisy:'雏菊', shell:'海贝', berry:'红莓', bow:'蝴蝶结'}
 export const fingerNames = ['拇指','食指','中指','无名指','小指']
 export const owner = Object.fromEntries(Object.entries({
-  home:'fullbody_wave', welcome:'portrait_welcome', work:'portrait_working', done:'portrait_celebrate'
+  home:'home_new', welcome:'portrait_welcome', work:'portrait_working', done:'portrait_celebrate'
 }).map(([pose,file])=>[pose,new URL('./assets/owner_'+file+'.png',import.meta.url).href]))
 export const blankNail = () => ({base:null, finished:null, strokes:[], pattern:null, charms:[]})
 
