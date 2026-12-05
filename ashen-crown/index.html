@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171915"><title>灰烬王冠 · 游戏中心</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><a href="../">← 游戏中心</a><span>ASHEN CROWN</span><button id="sound" aria-pressed="false">声音 · 关</button></header>
+<section class="heading"><div><small>黑龙征伐录</small><h1>灰烬王冠</h1></div><p>“他们留着钟，替自己报丧。”<br><em>—— 黑龙 · 厄烬</em></p></section>
+<section class="frame" aria-label="灰钟谷战场"><div class="hud"><div>龙血 <meter id="life" max="100" value="100"></meter></div><div>龙息 <meter id="heat" max="100" value="100"></meter></div><b id="count">焚毁 0 / 9</b><button id="pause" disabled>暂停</button></div>
+<div class="stage"><canvas id="scene" width="640" height="318" aria-label="横版飞行战场，往前下方喷火摧毁屋顶"></canvas><section id="panel"><div class="paper"><small id="chapter">第一夜　/　灰钟谷</small><h2 id="title">灰钟为谁而鸣</h2><p id="story">我收下了八年的贡金。第九年，他们送来一口钟，说谷中再无主宰。<br>今夜，我要听它最后响一次。</p><button id="start">展翼征伐　→</button></div></section></div>
+<div class="status"><span id="voice" aria-live="polite">飞过村庄，用龙息焚毁九座建筑。</span><span id="position">西境 · 林口</span></div></section>
+<div class="touch"><div class="pad"><button data-key="ArrowLeft" aria-label="向左飞">◀</button><button data-key="ArrowRight" aria-label="向右飞">▶</button><button data-key="ArrowUp" aria-label="升高">▲</button><button data-key="ArrowDown" aria-label="降低">▼</button></div><button data-key="Space">按住喷火</button></div>
+<footer><span><kbd>WASD</kbd> / <kbd>方向键</kbd> 飞行转向</span><span><kbd>空格</kbd> 持续喷火</span><span><kbd>P</kbd> 暂停</span><span class="hint">向前下方吐息 · 松开恢复龙息</span></footer></main><script src="art.js"></script><script src="game.js"></script></body></html>
