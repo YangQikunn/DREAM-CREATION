@@ -25,7 +25,27 @@ function landscape(cam,t){
   }
   for(let i=Math.floor(cam*.55/9)-4;i<(W+cam*.55)/9+4;i++){let y=229+Math.sin(i*.2)*7;pine(i*9-cam*.55,y,14+noise(i+29)*25,'#354f45')}
   rect(0,224,W,94,'#657154');for(let i=0;i<110;i++)rect((noise(i)*1000-cam*.6%1000+1000)%1000,226+noise(i+40)*18,2+noise(i+5)*18,1,'#89906a');
-  poly([[0,244],[W,236],[W,255],[0,271]],'#a18e6a');rect(0,268,W,50,'#434937');
+  poly([[0,244],[W,236],[W,255],[0,271]],'#a18e6a');rect(0,268,W,50,'#434937');districtScenery(cam);
+}
+const villageArt = new Image();
+villageArt.src = 'village.png';
+function districtScenery(cam){
+  for(let i=0;i<6;i++){
+    const x=57+i*57-cam;
+    pine(x,247,27+(i%3)*7,'#405444');
+    line(x+8,247,x+34,246,'#796b4e',2);
+    rect(x+9,242,2,9,'#64563e');rect(x+31,241,2,9,'#64563e');
+  }
+  for(let i=0;i<2;i++){
+    const x=550+i*119-cam;
+    line(x,218,x+52,226,'#635849');line(x+52,226,x+99,217,'#635849');
+    for(let j=1;j<10;j++){let u=x+j*10,v=218+8*Math.sin(j*Math.PI/10);poly([[u,v],[u+5,v],[u+2,v+6]],j%2?'#a76146':'#c5aa67')}
+  }
+  for(let i=0;i<12;i++){
+    const x=882+i*27-cam;
+    rect(x,240,26,7,'#858371');rect(x,238,26,2,'#a69c86');
+    rect(x,235,4,4,'#938a78');
+  }
 }
 function cottage(h,x,t){
   let y=246+(h.id%3)*5,w=h.w,high=h.tower?48:23, roof=y-high;
@@ -34,6 +54,11 @@ function cottage(h,x,t){
     line(x-w*.25,y-2,x-w*.39,y-13,'#514036',3);rect(x+w*.25,y-14,4,14,'#61483a');
     for(let j=0;j<6;j++){let v=(t*.5+noise(h.id*9+j))%1;rect(x+(j-3)*3+v*v*13,y-5-v*34,2+v*4,3+v*3,'rgba(58,54,49,'+(.55*(1-v))+')')}return;
   }
+  if(villageArt.complete && villageArt.naturalWidth){
+    const width=w*(h.id===2?1.85:1.36), height=high+(h.tower?24:13);
+    ctx.fillStyle='#444938';ctx.beginPath();ctx.ellipse(x+3,y,width*.53,3,0,0,Math.PI*2);ctx.fill();
+    ctx.drawImage(villageArt,h.id*96,0,96,96,Math.round(x-width/2),y-height,width,height);
+  }else{
   rect(x-w*.48+5,y-1,w+5,3,'#47513e');rect(x-w/2,roof,w,high,h.tower?'#908374':'#c39f75');
   rect(x+2,roof,w/2-2,high,h.tower?'#746f62':'#98775a');
   let peak=roof-(h.tower?34:15);rect(x+w*.19,roof-18,5,16,'#745a4d');
@@ -43,6 +68,7 @@ function cottage(h,x,t){
   for(let j=-1;j<=1;j++)rect(x+j*w*.41-1,roof+2,2,high-2,'#685444');
   rect(x-w*.34,roof+7,5,h.tower?9:5,'#483f36');rect(x-w*.32,roof+8,2,3,'#f0c583');rect(x+4,y-12,7,12,'#544537');rect(x-w/2,y-3,w,3,'#78745b');
   if(h.tower){rect(x,peak-10,1,11,'#503e35');poly([[x+1,peak-10],[x+14,peak-8],[x+1,peak-4]],'#a44e3c')}
+  }
   if(h.hp<h.max){for(let i=0;i<5;i++){let fx=x+(i-2)*4,fy=roof+2;let f=4+(1-h.hp/h.max)*14+3*Math.sin(t*12+i);poly([[fx-3,fy],[fx+2,fy-f],[fx+4,fy]],i%2?'#ffc16c':'#df683d')}}
 }
 function dragon(x,y,dir,s,t,hit){
