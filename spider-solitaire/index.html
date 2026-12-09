@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2f28">
+<title>蜘蛛纸牌 · Spider Solitaire</title>
+<style>
+:root{
+  --cw:clamp(54px,7.2vw,76px);
+  --ch:calc(var(--cw)*1.42);
+  --up:26px;
+  --down:13px;
+  --felt1:#1a604f; --felt2:#0b2f28; --felt3:#061a16;
+  --ink:#eaf6f0; --gold:#ffd86b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1200px 720px at 50% 18%,var(--felt1),var(--felt2) 58%,var(--felt3));
+  overflow-x:hidden;
+}
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px clamp(14px,3vw,28px);
+  background:rgba(6,26,22,.72);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+header h1{font-size:18px;margin:0;letter-spacing:.08em}
+.back{color:inherit;text-decoration:none;opacity:.85}
+.back:hover{opacity:1}
+.spacer{flex:1}
+.hud{display:flex;gap:16px;align-items:center;font-size:13px}
+.hud b{font-size:16px}
+button{
+  font:inherit;color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:10px;padding:8px 14px;
+}
+button:hover{background:rgba(255,255,255,.18)}
+button.primary{background:var(--gold);color:#2a2410;border-color:var(--gold);font-weight:700}
+button:disabled{opacity:.35;cursor:not-allowed}
+
+.board{
+  display:flex;gap:12px;align-items:flex-start;justify-content:flex-start;
+  padding:26px clamp(10px,3vw,28px) 60px;
+  perspective:1500px;overflow-x:auto;
+}
+.cols{display:flex;gap:10px;flex:none}
+.col{position:relative;width:var(--cw);height:calc(var(--ch) + 9*var(--up) + 30px);flex:none}
+.slot{
+  position:absolute;inset:0;border:1px dashed rgba(255,255,255,.22);
+  border-radius:10px;background:rgba(255,255,255,.04);
+}
+.col.drop-hit .slot{border-color:var(--gold);background:rgba(255,216,107,.14)}
+
+.card{
+  position:absolute;left:0;width:var(--cw);height:var(--ch);
+  transform-style:preserve-3d;transition:transform .16s ease, box-shadow .16s ease;
+  touch-action:none;user-select:none;
+}
+.card.face-up{cursor:grab}
+.card.face-up:hover{transform:translateY(-6px) translateZ(22px)}
+.card.dragging{cursor:grabbing}
+.face{position:absolute;inset:0;border-radius:8px;overflow:hidden}
+.front{
+  background:linear-gradient(160deg,#fff,#f0eee6);color:#1c2333;
+  box-shadow:0 3px 8px rgba(0,0,0,.4);
+  border:1px solid rgba(0,0,0,.15);
+}
+.front.red{color:#c02735}
+.corner{position:absolute;line-height:1;text-align:center;font-weight:800}
+.corner.tl{top:5px;left:6px}
+.corner.br{bottom:5px;right:6px;transform:rotate(180deg)}
+.corner .r{font-size:calc(var(--cw)*.3)}
+.corner .s{font-size:calc(var(--cw)*.24)}
+.center{position:absolute;inset:0;display:grid;place-content:center;font-size:calc(var(--cw)*.55);opacity:.9}
+.back{
+  display:none;
+  background:repeating-linear-gradient(45deg,#1d4d7a 0 6px,#173d61 6px 12px);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 3px 8px rgba(0,0,0,.4);
+}
+.back::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.25);border-radius:5px}
+.card.face-down .front{display:none}
+.card.face-down .back{display:block}
+
+.side{display:flex;flex-direction:column;gap:18px;flex:none;width:auto;margin-left:8px}
+.stock{position:relative;width:var(--cw);height:var(--ch);cursor:pointer;margin:0 auto}
+.stock .stack{position:absolute;inset:0}
+.stock .stack i{
+  position:absolute;inset:0;border-radius:8px;
+  background:repeating-linear-gradient(45deg,#1d4d7a 0 6px,#173d61 6px 12px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.stock .stack i:nth-child(2){transform:translate(3px,3px)}
+.stock .stack i:nth-child(3){transform:translate(6px,6px)}
+.stock.empty{cursor:default;opacity:.3}
+.stock-label{font-size:12px;text-align:center;opacity:.8;margin-top:6px}
+.foundations{display:grid;grid-template-columns:repeat(2,var(--cw));gap:8px}
+.fslot{
+  width:var(--cw);height:var(--ch);border-radius:8px;
+  border:1px dashed rgba(255,255,255,.25);display:grid;place-content:center;
+  font-size:calc(var(--cw)*.5);background:rgba(255,255,255,.05);
+}
+.fslot.done{border-style:solid;border-color:var(--gold);background:rgba(255,216,107,.12)}
+
+#drag-layer{position:fixed;inset:0;pointer-events:none;z-index:50}
+.drag-card{position:absolute;width:var(--cw);height:var(--ch);transform:translateZ(40px)}
+
+#status{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  background:rgba(6,26,22,.85);border:1px solid rgba(255,255,255,.15);
+  padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;
+  pointer-events:none;z-index:30;max-width:90vw;text-align:center;
+}
+#status.show{opacity:1}
+
+.overlay{
+  position:fixed;inset:0;z-index:40;display:grid;place-content:center;gap:18px;
+  background:rgba(4,18,15,.82);backdrop-filter:blur(6px);text-align:center;padding:20px;
+}
+.overlay h2{margin:0;font-size:30px;letter-spacing:.06em}
+.overlay p{margin:0;opacity:.85;max-width:420px}
+.modes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.modes button{padding:12px 20px}
+.modes button.active{background:var(--gold);color:#2a2410;border-color:var(--gold);font-weight:700}
+.hidden{display:none!important}
+
+footer{padding:0 20px 26px;text-align:center;font-size:12px;opacity:.7}
+@media (max-width:640px){
+  .board{gap:8px;padding:18px 8px 60px}
+  .cols{gap:6px}
+  .col{gap:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">‹ 游戏中心</a>
+  <h1>蜘蛛纸牌</h1>
+  <div class="spacer"></div>
+  <div class="hud">
+    <span>步数 <b id="moves">0</b></span>
+    <span>完成 <b id="found">0</b>/8</span>
+  </div>
+  <button id="undo" disabled>撤销</button>
+  <button id="restart" class="primary">重开一局</button>
+</header>
+
+<main class="board">
+  <div class="cols" id="cols"></div>
+  <aside class="side">
+    <div class="stock" id="stock" title="点击发牌">
+      <div class="stack"><i></i><i></i><i></i></div>
+      <div class="stock-label" id="stockLabel">余 5 叠</div>
+    </div>
+    <div class="foundations" id="foundations"></div>
+  </aside>
+</main>
+
+<footer>鼠标拖动同花色相连的牌序 · 空列可放任意牌 · 收齐 K→A 同花色即送出一组</footer>
+
+<div id="drag-layer"></div>
+<div id="status" role="status"></div>
+
+<div class="overlay" id="startOverlay">
+  <h2>蜘蛛纸牌</h2>
+  <p>经典接龙玩法：整理十列牌组，把同花色从 K 到 A 依次排满，完成八组序列即获胜。</p>
+  <div class="modes" id="modes">
+    <button data-mode="1" class="active">单色 · 简单</button>
+    <button data-mode="2">双色 · 中等</button>
+    <button data-mode="4">四色 · 困难</button>
+  </div>
+  <button class="primary" id="startBtn">开始游戏</button>
+</div>
+
+<div class="overlay hidden" id="winOverlay">
+  <h2>🎉 全部完成</h2>
+  <p id="winStats">你用 0 步收齐了八组牌。</p>
+  <button class="primary" id="againBtn">再来一局</button>
+</div>
+
+<script>
+"use strict";
+const SUITS = ["♠","♥","♦","♣"];
+const RED = [false, true, true, false];
+const RANK_LABEL = {1:"A",11:"J",12:"Q",13:"K"};
+const $ = s => document.querySelector(s);
+
+let state = null;
+let drag = null;
+let selectedMode = 1;
+let cardSeq = 0;
+
+/* ---------- 基础工具 ---------- */
+function rankLabel(r){ return RANK_LABEL[r] || String(r); }
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function snapshot(){
+  return JSON.stringify({
+    columns: state.columns, stock: state.stock,
+    foundations: state.foundations, moves: state.moves
+  });
+}
+function restore(snap){
+  const d = JSON.parse(snap);
+  state.columns = d.columns; state.stock = d.stock;
+  state.foundations = d.foundations; state.moves = d.moves;
+}
+
+/* ---------- 发牌 ---------- */
+function buildDeck(mode){
+  const deck = [];
+  for(let copy=0; copy<8; copy++){       // 8 副份，合计 104 张
+    for(let r=1; r<=13; r++){
+      let suit;
+      if(mode===1) suit = 0;
+      else if(mode===2) suit = copy<4 ? 0 : 1;
+      else suit = (r + copy) % 4;
+      deck.push({id:cardSeq++, suit, rank:r, faceUp:false});
+    }
+  }
+  return shuffle(deck);
+}
+
+function newGame(mode){
+  const deck = buildDeck(mode);
+  const columns = Array.from({length:10}, () => []);
+  for(let c=0;c<10;c++){
+    const n = c<4 ? 6 : 5;
+    for(let k=0;k<n;k++){
+      const card = deck.pop();
+      card.faceUp = k===n-1;
+      columns[c].push(card);
+    }
+  }
+  const stock = [];
+  while(deck.length){ stock.push(deck.splice(0,10)); }
+  state = { columns, stock, foundations: [], moves: 0, mode };
+  hideOverlay();
+  render();
+  setStatus("");
+}
+
+/* ---------- 规则判定 ---------- */
+function movableTail(col, idx){
+  const tail = col.slice(idx);
+  for(let i=0;i<tail.length-1;i++){
+    const a=tail[i], b=tail[i+1];
+    if(!a.faceUp || !b.faceUp || a.suit!==b.suit || a.rank!==b.rank+1) return null;
+  }
+  return tail.every(c=>c.faceUp) ? tail : null;
+}
+function canDrop(destCol, cards){
+  if(destCol.length===0) return true;
+  const top = destCol[destCol.length-1];
+  return top.faceUp && top.rank === cards[0].rank+1;
+}
+function checkCompleted(){
+  let changed = false;
+  state.columns.forEach(col => {
+    if(col.length<13) return;
+    const tail = col.slice(-13);
+    const suit = tail[0].suit;
+    const ok = tail.every((c,i)=>c.faceUp && c.suit===suit && c.rank===13-i);
+    if(ok){
+      col.splice(-13);
+      state.foundations.push(suit);
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+/* ---------- 动作 ---------- */
+function doMove(destIdx, cards, srcIdx){
+  state.history = state.history || [];
+  state.history.push(snapshot());
+  state.columns[srcIdx].splice(-cards.length);
+  state.columns[destIdx].push(...cards);
+  state.moves++;
+  checkCompleted();
+  render();
+  if(state.foundations.length===8) showWin();
+}
+function dealStock(){
+  if(!state.stock.length){ setStatus("牌已发完"); return; }
+  if(state.columns.some(c=>c.length===0)){ setStatus("有空列时不能从余牌发牌"); return; }
+  state.history = state.history || [];
+  state.history.push(snapshot());
+  const deal = state.stock.pop();
+  state.columns.forEach((col,i)=>{ const c=deal[i]; c.faceUp=true; col.push(c); });
+  state.moves++;
+  checkCompleted();
+  render();
+  if(state.foundations.length===8) showWin();
+}
+function undo(){
+  if(!state.history || !state.history.length){ return; }
+  restore(state.history.pop());
+  render();
+  setStatus("");
+}
+
+/* ---------- 渲染 ---------- */
+const colEls = [];
+function cardEl(card, colIdx, cardIdx){
+  const el = document.createElement("div");
+  el.className = "card " + (card.faceUp ? "face-up" : "face-down");
+  el.dataset.col = colIdx; el.dataset.card = cardIdx;
+  const red = RED[card.suit];
+  el.innerHTML =
+    '<div class="face front'+(red?' red':'')+'">'+
+      '<div class="corner tl"><div class="r">'+rankLabel(card.rank)+'</div><div class="s">'+SUITS[card.suit]+'</div></div>'+
+      '<div class="center">'+SUITS[card.suit]+'</div>'+
+      '<div class="corner br"><div class="r">'+rankLabel(card.rank)+'</div><div class="s">'+SUITS[card.suit]+'</div></div>'+
+    '</div><div class="face back"></div>';
+  if(card.faceUp){
+    el.addEventListener("pointerdown", e=>onPointerDown(e, colIdx, cardIdx));
+  }
+  return el;
+}
+
+function render(){
+  const colsBox = $("#cols");
+  colsBox.innerHTML = "";
+  colEls.length = 0;
+  state.columns.forEach((col,ci)=>{
+    const colEl = document.createElement("div");
+    colEl.className = "col"; colEl.dataset.col = ci;
+    const slot = document.createElement("div"); slot.className="slot";
+    colEl.appendChild(slot);
+    let down=0, up=0;
+    col.forEach((card,ki)=>{
+      const el = cardEl(card, ci, ki);
+      const top = card.faceUp ? down*varDown() + up*varUp() : down*varDown();
+      el.style.top = top+"px";
+      colEl.appendChild(el);
+      if(card.faceUp) up++; else down++;
+    });
+    colsBox.appendChild(colEl);
+    colEls.push(colEl);
+  });
+
+  $("#moves").textContent = state.moves;
+  $("#found").textContent = state.foundations.length;
+  $("#undo").disabled = !state.history || !state.history.length;
+
+  const stock = $("#stock");
+  stock.classList.toggle("empty", state.stock.length===0);
+  $("#stockLabel").textContent = state.stock.length ? "余 "+state.stock.length+" 叠" : "已发完";
+
+  const fBox = $("#foundations");
+  fBox.innerHTML = "";
+  for(let i=0;i<8;i++){
+    const slot = document.createElement("div");
+    slot.className = "fslot" + (state.foundations[i]!=null ? " done" : "");
+    slot.textContent = state.foundations[i]!=null ? SUITS[state.foundations[i]] : "";
+    fBox.appendChild(slot);
+  }
+}
+function varUp(){ return 26; }
+function varDown(){ return 13; }
+
+/* ---------- 拖拽 ---------- */
+function onPointerDown(e, colIdx, cardIdx){
+  const col = state.columns[colIdx];
+  const tail = movableTail(col, cardIdx);
+  if(!tail) return;
+  e.preventDefault();
+  drag = { src:colIdx, cards:tail, x:e.clientX, y:e.clientY, offX:0, offY:0 };
+  const layer = $("#drag-layer");
+  layer.innerHTML = "";
+  tail.forEach((card,i)=>{
+    const el = document.createElement("div");
+    el.className = "drag-card";
+    el.innerHTML = cardFaceHTML(card);
+    el.style.top = (i*varUp())+"px";
+    layer.appendChild(el);
+  });
+  positionDrag(e.clientX, e.clientY);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp, {once:true});
+}
+function cardFaceHTML(card){
+  const red = RED[card.suit];
+  return '<div class="face front'+(red?' red':'')+'">'+
+    '<div class="corner tl"><div class="r">'+rankLabel(card.rank)+'</div><div class="s">'+SUITS[card.suit]+'</div></div>'+
+    '<div class="center">'+SUITS[card.suit]+'</div>'+
+    '<div class="corner br"><div class="r">'+rankLabel(card.rank)+'</div><div class="s">'+SUITS[card.suit]+'</div></div>'+
+  '</div>';
+}
+function positionDrag(x,y){
+  const layer = $("#drag-layer");
+  [...layer.children].forEach((el,i)=>{
+    el.style.left = (x - 10)+"px";
+    el.style.top  = (y - 10 + i*varUp())+"px";
+  });
+}
+function columnAt(x,y){
+  for(let i=0;i<colEls.length;i++){
+    const r = colEls[i].getBoundingClientRect();
+    if(x>=r.left-6 && x<=r.right+6 && y>=r.top-20 && y<=r.bottom+40) return i;
+  }
+  return -1;
+}
+function clearHighlight(){ colEls.forEach(el=>el.classList.remove("drop-hit")); }
+function onPointerMove(e){
+  if(!drag) return;
+  positionDrag(e.clientX, e.clientY);
+  clearHighlight();
+  const target = columnAt(e.clientX, e.clientY);
+  if(target>=0) colEls[target].classList.add("drop-hit");
+}
+function onPointerUp(e){
+  window.removeEventListener("pointermove", onPointerMove);
+  clearHighlight();
+  const target = columnAt(e.clientX, e.clientY);
+  const layer = $("#drag-layer");
+  layer.innerHTML = "";
+  if(drag && target>=0 && target!==drag.src && canDrop(state.columns[target], drag.cards)){
+    doMove(target, drag.cards, drag.src);
+  } else if(drag && target===drag.src){
+    render();
+  } else if(drag){
+    render();
+    if(target>=0) setStatus("不能放到这一列");
+  }
+  drag = null;
+}
+
+/* ---------- 界面 ---------- */
+let statusTimer = null;
+function setStatus(msg){
+  const el = $("#status");
+  el.textContent = msg;
+  el.classList.toggle("show", !!msg);
+  clearTimeout(statusTimer);
+  if(msg) statusTimer = setTimeout(()=>el.classList.remove("show"), 2200);
+}
+function hideOverlay(){
+  $("#startOverlay").classList.add("hidden");
+  $("#winOverlay").classList.add("hidden");
+}
+function showWin(){
+  $("#winStats").textContent = "你用 "+state.moves+" 步收齐了八组牌。";
+  $("#winOverlay").classList.remove("hidden");
+}
+
+$("#modes").addEventListener("click", e=>{
+  const btn = e.target.closest("button[data-mode]");
+  if(!btn) return;
+  selectedMode = Number(btn.dataset.mode);
+  [...$("#modes").children].forEach(b=>b.classList.toggle("active", b===btn));
+});
+$("#startBtn").addEventListener("click", ()=>newGame(selectedMode));
+$("#againBtn").addEventListener("click", ()=>newGame(selectedMode));
+$("#restart").addEventListener("click", ()=>newGame(state?state.mode:selectedMode));
+$("#undo").addEventListener("click", undo);
+$("#stock").addEventListener("click", dealStock);
+
+// 初始先展示开始遮罩，背景渲染一空牌桌
+state = { columns:Array.from({length:10},()=>[]), stock:[], foundations:[], moves:0, history:[] };
+render();
+</script>
+</body>
+</html>

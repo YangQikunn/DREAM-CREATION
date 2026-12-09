@@ -96,5 +96,14 @@
     "cover": "abyssal-garden/cover.jpg",
     "theme": "sky",
     "word": "ABYSSAL GARDEN"
+  },
+  {
+    "title": "蜘蛛纸牌",
+    "genre": "3D 卡牌接龙",
+    "blurb": "经典蜘蛛纸牌：整理十列牌组，拖动同花色相连的牌序，收齐八组 K 到 A 的序列。",
+    "url": "spider-solitaire/",
+    "cover": "spider-solitaire/cover.png",
+    "theme": "sky",
+    "word": "SPIDER"
   }
 ]
