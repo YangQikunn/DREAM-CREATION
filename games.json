@@ -87,5 +87,14 @@
     "url": "neon-brawl/",
     "theme": "neon",
     "word": "NEON BRAWL"
+  },
+  {
+    "title": "深渊花园",
+    "genre": "WebGPU 海底漫游",
+    "blurb": "潜入代码生成的海底世界：摇曳海藻林、穿透水面的光束、沉船与蝠鲼，全程程序化生成，无需外部模型与贴图。",
+    "url": "abyssal-garden/",
+    "cover": "abyssal-garden/cover.jpg",
+    "theme": "sky",
+    "word": "ABYSSAL GARDEN"
   }
 ]
