@@ -1,0 +1,877 @@
+/*!
+ * FLUX UI v1.0.0
+ * FLUX 游戏统一视觉样式：设计令牌（CSS 变量）+ 游戏外壳组件
+ *
+ * 用法：<link rel="stylesheet" href="flux-ui/flux-ui.css" />
+ * 组件：flux-app / flux-hud / flux-stage / flux-canvas / flux-overlay / flux-panel / flux-btn / flux-badge /
+ *       flux-result / flux-stats / flux-kbd / flux-hint / flux-progress / flux-float / flux-toast / flux-countdown
+ * 规范说明见 docs/STYLE_GUIDE.md，效果预览见 ui/showcase/index.html
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. 设计令牌
+ * ------------------------------------------------------------------------- */
+:root {
+  /* 背景层级：画布底色 → 抬升面 → 面板 → 交互态 */
+  --flux-bg: #05060d;
+  --flux-bg-raised: #0a0c17;
+  --flux-surface: rgba(14, 17, 32, 0.92);
+  --flux-surface-soft: rgba(255, 255, 255, 0.04);
+  --flux-surface-hover: rgba(255, 255, 255, 0.08);
+  --flux-border: rgba(255, 255, 255, 0.08);
+  --flux-border-strong: rgba(255, 255, 255, 0.16);
+  --flux-scrim: rgba(3, 4, 12, 0.72);
+
+  /* 文字 */
+  --flux-text: #e2e8f0;
+  --flux-text-strong: #f8fafc;
+  --flux-text-muted: #94a3b8;
+  --flux-text-subtle: #64748b;
+
+  /* 品牌色与品牌渐变 */
+  --flux-cyan: #22d3ee;
+  --flux-violet: #a78bfa;
+  --flux-fuchsia: #e879f9;
+  --flux-gradient: linear-gradient(90deg, #22d3ee, #a78bfa 50%, #e879f9);
+
+  /* 状态色 */
+  --flux-success: #34d399;
+  --flux-warning: #fbbf24;
+  --flux-danger: #fb7185;
+  --flux-info: #38bdf8;
+
+  /* 发光 */
+  --flux-glow-cyan: 0 0 24px rgba(34, 211, 238, 0.35);
+  --flux-glow-violet: 0 0 24px rgba(167, 139, 250, 0.35);
+  --flux-glow-fuchsia: 0 0 24px rgba(232, 121, 249, 0.35);
+  --flux-shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+  /* 圆角 */
+  --flux-radius-sm: 8px;
+  --flux-radius: 12px;
+  --flux-radius-lg: 18px;
+  --flux-radius-full: 999px;
+
+  /* 间距（4px 基准） */
+  --flux-space-1: 4px;
+  --flux-space-2: 8px;
+  --flux-space-3: 12px;
+  --flux-space-4: 16px;
+  --flux-space-5: 20px;
+  --flux-space-6: 24px;
+  --flux-space-8: 32px;
+
+  /* 字体与字号 */
+  --flux-font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --flux-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --flux-text-xs: 11px;
+  --flux-text-sm: 13px;
+  --flux-text-base: 15px;
+  --flux-text-lg: 18px;
+  --flux-text-xl: 22px;
+  --flux-text-2xl: 28px;
+  --flux-text-display: clamp(26px, 6vmin, 44px);
+
+  /* 动效 */
+  --flux-duration-fast: 120ms;
+  --flux-duration: 200ms;
+  --flux-duration-slow: 320ms;
+  --flux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 布局与层级 */
+  --flux-hud-height: 52px;
+  --flux-z-hud: 10;
+  --flux-z-overlay: 20;
+  --flux-z-toast: 30;
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 基础
+ * ------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--flux-bg);
+  color: var(--flux-text);
+  font-family: var(--flux-font-sans);
+  font-size: var(--flux-text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+}
+
+/* 游戏根容器：铺满 iframe，纵向排列 HUD 与舞台 */
+.flux-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    radial-gradient(900px 480px at 10% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+    radial-gradient(700px 420px at 90% -20%, rgba(232, 121, 249, 0.08), transparent 60%),
+    var(--flux-bg);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. HUD 顶栏
+ * ------------------------------------------------------------------------- */
+.flux-hud {
+  position: relative;
+  z-index: var(--flux-z-hud);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--flux-space-6);
+  min-height: var(--flux-hud-height);
+  padding: 6px var(--flux-space-4);
+  background: rgba(10, 12, 23, 0.86);
+  border-bottom: 1px solid var(--flux-border);
+  backdrop-filter: blur(8px);
+}
+
+.flux-hud__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.flux-hud__label {
+  font-size: var(--flux-text-xs);
+  letter-spacing: 0.12em;
+  color: var(--flux-text-subtle);
+  white-space: nowrap;
+}
+
+.flux-hud__value {
+  font-family: var(--flux-font-mono);
+  font-size: var(--flux-text-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--flux-cyan);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  white-space: nowrap;
+}
+
+.flux-hud__value--accent {
+  color: var(--flux-fuchsia);
+  text-shadow: 0 0 12px rgba(232, 121, 249, 0.5);
+}
+
+.flux-hud__value--muted {
+  color: var(--flux-text);
+  text-shadow: none;
+}
+
+.flux-hud__value--warning {
+  color: var(--flux-warning);
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.flux-hud__spacer {
+  flex: 1;
+}
+
+.flux-hud__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--flux-space-2);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. 舞台与画布
+ * ------------------------------------------------------------------------- */
+.flux-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.flux-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. 浮层与面板（开始 / 暂停 / 结算）
+ * ------------------------------------------------------------------------- */
+.flux-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--flux-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--flux-space-4);
+  background: var(--flux-scrim);
+  backdrop-filter: blur(4px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--flux-duration) var(--flux-ease);
+}
+
+/* 显示时立即可见（面板按钮才能被同步聚焦），隐藏时等淡出结束再隐藏 */
+.flux-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--flux-duration) var(--flux-ease),
+    visibility 0s linear var(--flux-duration);
+}
+
+.flux-panel {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 28px 32px;
+  text-align: center;
+  background: var(--flux-surface);
+  border: 1px solid var(--flux-border);
+  border-radius: var(--flux-radius-lg);
+  box-shadow: var(--flux-shadow-panel), var(--flux-glow-violet);
+  animation: flux-pop var(--flux-duration-slow) var(--flux-ease);
+}
+
+.flux-panel__eyebrow {
+  margin: 0 0 6px;
+  font-size: var(--flux-text-xs);
+  letter-spacing: 0.2em;
+  color: var(--flux-cyan);
+}
+
+.flux-panel__title {
+  margin: 0 0 var(--flux-space-2);
+  font-size: var(--flux-text-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  background: var(--flux-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flux-panel__text {
+  margin: 0 0 var(--flux-space-3);
+  font-size: var(--flux-text-sm);
+  color: var(--flux-text-muted);
+}
+
+.flux-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--flux-space-3);
+  margin-top: var(--flux-space-5);
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. 按钮
+ * ------------------------------------------------------------------------- */
+.flux-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--flux-space-2);
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--flux-border-strong);
+  border-radius: var(--flux-radius-full);
+  background: var(--flux-surface-soft);
+  color: var(--flux-text);
+  font: inherit;
+  font-size: var(--flux-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--flux-duration-fast) var(--flux-ease),
+    border-color var(--flux-duration-fast) var(--flux-ease),
+    filter var(--flux-duration-fast) var(--flux-ease),
+    transform var(--flux-duration-fast) var(--flux-ease);
+}
+
+.flux-btn:hover {
+  background: var(--flux-surface-hover);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.flux-btn:active {
+  transform: translateY(1px);
+}
+
+.flux-btn:focus-visible {
+  outline: 2px solid var(--flux-violet);
+  outline-offset: 2px;
+}
+
+.flux-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.flux-btn--primary {
+  border-color: transparent;
+  background: var(--flux-gradient);
+  color: var(--flux-bg);
+  box-shadow: var(--flux-glow-violet);
+}
+
+.flux-btn--primary:hover {
+  border-color: transparent;
+  background: var(--flux-gradient);
+  filter: brightness(1.1);
+}
+
+.flux-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--flux-text-muted);
+}
+
+.flux-btn--ghost:hover {
+  border-color: transparent;
+  color: var(--flux-text-strong);
+}
+
+.flux-btn--danger {
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.1);
+  color: #fecdd3;
+}
+
+.flux-btn--danger:hover {
+  border-color: rgba(251, 113, 133, 0.6);
+  background: rgba(251, 113, 133, 0.2);
+}
+
+.flux-btn--lg {
+  min-height: 48px;
+  padding: 0 32px;
+  font-size: var(--flux-text-base);
+}
+
+.flux-btn--sm {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.flux-btn--block {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. 模式徽标（与 FluxSDK 运行模式一一对应）
+ * ------------------------------------------------------------------------- */
+.flux-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--flux-border-strong);
+  border-radius: var(--flux-radius-full);
+  background: var(--flux-surface-soft);
+  color: var(--flux-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.flux-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.flux-badge--ranked {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+  color: #6ee7b7;
+}
+
+.flux-badge--preview {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.08);
+  color: #c4b5fd;
+}
+
+.flux-badge--guest {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fcd34d;
+}
+
+.flux-badge--standalone {
+  color: var(--flux-text-muted);
+}
+
+.flux-badge--connecting {
+  border-color: rgba(34, 211, 238, 0.4);
+  color: #67e8f9;
+}
+
+.flux-badge--connecting::before {
+  animation: flux-pulse 1s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. 成绩结果（与 submitScore 返回的 result.status 一一对应）
+ * ------------------------------------------------------------------------- */
+.flux-result {
+  margin: var(--flux-space-3) 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--flux-border);
+  border-radius: var(--flux-radius);
+  background: var(--flux-surface-soft);
+  text-align: left;
+}
+
+.flux-result.is-hidden {
+  display: none;
+}
+
+.flux-result__title {
+  display: flex;
+  align-items: center;
+  gap: var(--flux-space-2);
+  font-size: var(--flux-text-sm);
+  font-weight: 700;
+  color: var(--flux-text-strong);
+}
+
+.flux-result__title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.flux-result__message {
+  margin-top: var(--flux-space-1);
+  font-size: var(--flux-text-sm);
+  color: var(--flux-text-muted);
+}
+
+.flux-result__meta {
+  margin-top: 6px;
+  font-family: var(--flux-font-mono);
+  font-size: var(--flux-text-xs);
+  color: var(--flux-text-subtle);
+}
+
+.flux-result--pending .flux-result__title {
+  color: #67e8f9;
+}
+
+.flux-result--pending .flux-result__title::before {
+  animation: flux-pulse 1s ease-in-out infinite;
+}
+
+.flux-result--recorded {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.flux-result--recorded .flux-result__title {
+  color: #6ee7b7;
+}
+
+.flux-result--best {
+  background:
+    linear-gradient(rgba(14, 17, 32, 0.9), rgba(14, 17, 32, 0.9)) padding-box,
+    var(--flux-gradient) border-box;
+  border-color: transparent;
+  animation: flux-shine 1.6s ease-in-out 2;
+}
+
+.flux-result--best .flux-result__title {
+  background: var(--flux-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flux-result--best .flux-result__title::before {
+  background: var(--flux-fuchsia);
+  color: var(--flux-fuchsia);
+}
+
+.flux-result--preview {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.08);
+}
+
+.flux-result--preview .flux-result__title {
+  color: #c4b5fd;
+}
+
+.flux-result--rejected,
+.flux-result--error {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.08);
+}
+
+.flux-result--rejected .flux-result__title,
+.flux-result--error .flux-result__title {
+  color: #fda4af;
+}
+
+.flux-result--guest {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.flux-result--guest .flux-result__title {
+  color: #fcd34d;
+}
+
+.flux-result--standalone .flux-result__title {
+  color: var(--flux-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+ * 9. 结算统计
+ * ------------------------------------------------------------------------- */
+.flux-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: var(--flux-space-2);
+  margin: var(--flux-space-3) 0;
+}
+
+.flux-stats.is-hidden {
+  display: none;
+}
+
+.flux-stat {
+  padding: 10px 8px;
+  border: 1px solid var(--flux-border);
+  border-radius: var(--flux-radius);
+  background: var(--flux-surface-soft);
+}
+
+.flux-stat__label {
+  font-size: var(--flux-text-xs);
+  letter-spacing: 0.08em;
+  color: var(--flux-text-subtle);
+}
+
+.flux-stat__value {
+  font-family: var(--flux-font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--flux-text-strong);
+}
+
+.flux-stat__value--highlight {
+  background: var(--flux-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ * 10. 键位提示
+ * ------------------------------------------------------------------------- */
+.flux-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--flux-text-subtle);
+}
+
+.flux-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--flux-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--flux-text);
+  font-family: var(--flux-font-mono);
+  font-size: var(--flux-text-xs);
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * 11. 进度条（倒计时 / 关卡进度），宽度通过 --flux-progress 设置
+ * ------------------------------------------------------------------------- */
+.flux-progress {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--flux-radius-full);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.flux-progress__bar {
+  width: var(--flux-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--flux-gradient);
+  box-shadow: var(--flux-glow-cyan);
+  transition: width var(--flux-duration-fast) linear;
+}
+
+.flux-progress--warning .flux-progress__bar {
+  background: linear-gradient(90deg, var(--flux-warning), var(--flux-danger));
+  box-shadow: 0 0 16px rgba(251, 113, 133, 0.4);
+}
+
+/* ---------------------------------------------------------------------------
+ * 12. 得分飘字 / 提示条 / 开局倒计时
+ * ------------------------------------------------------------------------- */
+.flux-float {
+  position: absolute;
+  z-index: var(--flux-z-toast);
+  font-family: var(--flux-font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--flux-cyan);
+  text-shadow: 0 0 10px currentColor;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: flux-float 700ms var(--flux-ease) forwards;
+}
+
+.flux-float--bonus {
+  font-size: 22px;
+  color: var(--flux-fuchsia);
+}
+
+.flux-float--gold {
+  font-size: 20px;
+  color: var(--flux-warning);
+}
+
+.flux-float--penalty {
+  color: var(--flux-danger);
+}
+
+.flux-toast {
+  position: absolute;
+  top: var(--flux-space-3);
+  left: 50%;
+  z-index: var(--flux-z-toast);
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border: 1px solid var(--flux-border-strong);
+  border-radius: var(--flux-radius-full);
+  background: var(--flux-surface);
+  box-shadow: var(--flux-shadow-panel);
+  color: var(--flux-text-strong);
+  font-size: var(--flux-text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: flux-toast 2.4s var(--flux-ease) forwards;
+}
+
+.flux-toast--success {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.flux-toast--warning {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.flux-toast--danger {
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.flux-countdown {
+  position: absolute;
+  inset: 0;
+  z-index: var(--flux-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.flux-countdown__num {
+  font-size: clamp(64px, 22vmin, 160px);
+  font-weight: 900;
+  line-height: 1;
+  background: var(--flux-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.45));
+  animation: flux-countdown 600ms var(--flux-ease) forwards;
+}
+
+/* ---------------------------------------------------------------------------
+ * 13. 工具类
+ * ------------------------------------------------------------------------- */
+.flux-gradient-text {
+  background: var(--flux-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flux-mono {
+  font-family: var(--flux-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.flux-muted {
+  color: var(--flux-text-muted);
+}
+
+.flux-hidden {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 14. 动画
+ * ------------------------------------------------------------------------- */
+@keyframes flux-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flux-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flux-float {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 42px)) scale(1.1);
+  }
+}
+
+@keyframes flux-toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+@keyframes flux-countdown {
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  30%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes flux-shine {
+  50% {
+    box-shadow: 0 0 28px rgba(232, 121, 249, 0.45);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 15. 小尺寸窗口与减少动态效果
+ * ------------------------------------------------------------------------- */
+@media (max-width: 520px), (max-height: 420px) {
+  .flux-hud {
+    gap: var(--flux-space-4);
+    min-height: 44px;
+    padding: 4px var(--flux-space-3);
+  }
+
+  .flux-hud__value {
+    font-size: var(--flux-text-lg);
+  }
+
+  .flux-panel {
+    padding: 18px 20px;
+  }
+
+  .flux-panel__actions {
+    margin-top: var(--flux-space-3);
+  }
+
+  .flux-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

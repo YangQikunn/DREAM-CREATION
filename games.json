@@ -105,5 +105,14 @@
     "cover": "spider-solitaire/cover.png",
     "theme": "sky",
     "word": "SPIDER"
+  },
+  {
+    "title": "潮汐灯塔",
+    "genre": "3D 灯塔塔防",
+    "blurb": "转动灯塔光束把漂来的发光水母推回外海并净化换取荧光；升级光束、布设浮标，撑过三阶段十二波潮汐。灯越亮越吸引稀有鱼群，记得收光放行。",
+    "url": "tide-lighthouse/",
+    "cover": "tide-lighthouse/cover.png",
+    "theme": "neon",
+    "word": "TIDE LIGHTHOUSE"
   }
 ]
