@@ -1,12 +1,39 @@
 [
   {
+    "title": "潮汐灯塔",
+    "genre": "3D 灯塔塔防",
+    "blurb": "转动灯塔光束把漂来的发光水母推回外海并净化换取荧光；升级光束、布设浮标，撑过三阶段十二波潮汐。灯越亮越吸引稀有鱼群，记得收光放行。",
+    "url": "tide-lighthouse/",
+    "cover": "tide-lighthouse/cover.png",
+    "theme": "neon",
+    "word": "TIDE LIGHTHOUSE"
+  },
+  {
+    "title": "蜘蛛纸牌",
+    "genre": "3D 卡牌接龙",
+    "blurb": "经典蜘蛛纸牌：整理十列牌组，拖动同花色相连的牌序，收齐八组 K 到 A 的序列。",
+    "url": "spider-solitaire/",
+    "cover": "spider-solitaire/cover.png",
+    "theme": "sky",
+    "word": "SPIDER"
+  },
+  {
+    "title": "深渊花园",
+    "genre": "WebGPU 海底漫游",
+    "blurb": "潜入代码生成的海底世界：摇曳海藻林、穿透水面的光束、沉船与蝠鲼，全程程序化生成，无需外部模型与贴图。",
+    "url": "abyssal-garden/",
+    "cover": "abyssal-garden/cover.jpg",
+    "theme": "sky",
+    "word": "ABYSSAL GARDEN"
+  },
+  {
     "title": "灰烬王冠",
     "genre": "反派叙事 · 横版飞行",
     "blurb": "化身索贡的黑龙厄烬，在守军的箭雨间展翼，用龙息将灰钟谷的九座建筑烧成废墟。",
     "url": "ashen-crown/",
+    "cover": "ashen-crown/cover.jpg",
     "word": "ASHEN CROWN",
-    "theme": "neon",
-    "cover": "ashen-crown/cover.jpg"
+    "theme": "neon"
   },
   {
     "title": "潜流",
@@ -72,15 +99,6 @@
     "word": "CLOUD SALVAGE"
   },
   {
-    "title": "云上邮路",
-    "genre": "3D 平台跳跃",
-    "blurb": "选择投递员，跳过浮岛，把信送往风车草甸。",
-    "url": "sky-post.html",
-    "cover": "assets/courier.png",
-    "theme": "sky",
-    "word": "SKY POST"
-  },
-  {
     "title": "霓虹双拳",
     "genre": "像素动作",
     "blurb": "走上霓虹街头，用拳脚和跳跃迎战对手。",
@@ -89,30 +107,12 @@
     "word": "NEON BRAWL"
   },
   {
-    "title": "深渊花园",
-    "genre": "WebGPU 海底漫游",
-    "blurb": "潜入代码生成的海底世界：摇曳海藻林、穿透水面的光束、沉船与蝠鲼，全程程序化生成，无需外部模型与贴图。",
-    "url": "abyssal-garden/",
-    "cover": "abyssal-garden/cover.jpg",
+    "title": "云上邮路",
+    "genre": "3D 平台跳跃",
+    "blurb": "选择投递员，跳过浮岛，把信送往风车草甸。",
+    "url": "sky-post.html",
+    "cover": "assets/courier.png",
     "theme": "sky",
-    "word": "ABYSSAL GARDEN"
-  },
-  {
-    "title": "蜘蛛纸牌",
-    "genre": "3D 卡牌接龙",
-    "blurb": "经典蜘蛛纸牌：整理十列牌组，拖动同花色相连的牌序，收齐八组 K 到 A 的序列。",
-    "url": "spider-solitaire/",
-    "cover": "spider-solitaire/cover.png",
-    "theme": "sky",
-    "word": "SPIDER"
-  },
-  {
-    "title": "潮汐灯塔",
-    "genre": "3D 灯塔塔防",
-    "blurb": "转动灯塔光束把漂来的发光水母推回外海并净化换取荧光；升级光束、布设浮标，撑过三阶段十二波潮汐。灯越亮越吸引稀有鱼群，记得收光放行。",
-    "url": "tide-lighthouse/",
-    "cover": "tide-lighthouse/cover.png",
-    "theme": "neon",
-    "word": "TIDE LIGHTHOUSE"
+    "word": "SKY POST"
   }
 ]
