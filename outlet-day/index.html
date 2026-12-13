@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>奥莱漫游日 · Outlet Day</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#b0e1ec;color:#243f43;font:600 15px system-ui,"Microsoft YaHei",sans-serif;touch-action:none;user-select:none}
+canvas{display:block}header,footer,#task,#note,#action,#stick,#photo{position:fixed}
+header,footer{display:flex;align-items:center;gap:12px;left:3%;right:3%;justify-content:space-between}
+header{top:max(18px,env(safe-area-inset-top))}footer{bottom:max(18px,env(safe-area-inset-bottom));pointer-events:none}
+button,a,.pill,#task,#note{color:inherit;background:#fff9eb;border:2px solid #fffef8;border-radius:20px;padding:12px 19px;box-shadow:0 4px 0 #34433e30;font:inherit;text-decoration:none}
+button,a{cursor:pointer;pointer-events:auto}button:active{transform:translateY(2px)}button:hover,a:hover{filter:brightness(1.06)}
+.logo{font-size:21px;letter-spacing:.06em}.logo small{display:block;font:800 10px system-ui;color:#b65040;letter-spacing:.2em}
+#task{right:3%;top:100px;line-height:2;font-size:14px}#task b{display:block;color:#b94a35}
+#note{bottom:94px;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;text-align:center;background:#214743ed;color:#fffbea;border:none;font-size:14px}
+#action{right:3%;bottom:20px;background:#c94734;color:white;min-width:150px;padding:16px;border-color:#ffdfaf}
+#stick{bottom:20px;left:22px;width:112px;height:112px;background:#fff9eb80;border:3px solid white;border-radius:50%;display:none}
+#stick i{position:absolute;background:#246661;inset:30px;border-radius:50%;border:3px solid #fffbef}
+#photo{inset:0;display:grid;place-items:center;background:#18393999;overflow:auto;padding:14px}
+#photo article{background:#fffaee;padding:14px 14px 22px;max-width:min(620px,96vw);text-align:center;border-radius:6px}
+#photo img{width:100%;max-height:55vh;object-fit:contain}h2{margin:10px 0 4px}p{margin:4px 0 15px;font-size:14px}
+#save{background:#21655d;color:white;display:inline-block}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:760px){#stick{display:block}footer{display:none}#note{bottom:151px;font-size:12px;padding:9px 13px}header{gap:5px}.logo{font-size:16px}.logo small{font-size:8px}header>*{padding:8px 10px;font-size:13px}#task{top:81px;font-size:12px;line-height:1.65;padding:8px 12px}#action{bottom:40px;min-width:125px}}
+@media(max-height:480px){#task{top:72px}#note{bottom:12px;max-width:47vw}#stick{width:96px;height:96px}#stick i{inset:24px}}
+</style></head>
+<body>
+<header><a href="../">← 游戏中心</a><div class="pill logo">奥莱漫游日<small>OUTLET DAY</small></div><div class="pill" id="cash">余额 ¥300</div></header>
+<div id="task"></div><div id="note" role="status"></div>
+<footer><div class="pill">WASD / 方向键移动　·　空格选购</div></footer>
+<div id="stick"><i></i></div><button id="action">查看路线</button>
+<section id="photo" hidden><article><img alt="今天和朋友的喷泉合照" id="shot"><h2>今天，我们满载而归！</h2><p id="receipt"></p><a id="save" download="奥莱漫游日.jpg">保存合照</a> <button id="again">再逛一次</button></article></section>
+<script src="../cloud-salvage/three.min.js"></script><script src="day.js"></script>
+</body></html>
