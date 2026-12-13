@@ -24,12 +24,109 @@ button,a{cursor:pointer;pointer-events:auto}button:active{transform:translateY(2
 [hidden]{display:none!important}
 @media(pointer:coarse),(max-width:760px){#stick{display:block}footer{display:none}#note{bottom:151px;font-size:12px;padding:9px 13px}header{gap:5px}.logo{font-size:16px}.logo small{font-size:8px}header>*{padding:8px 10px;font-size:13px}#task{top:81px;font-size:12px;line-height:1.65;padding:8px 12px}#action{bottom:40px;min-width:125px}}
 @media(max-height:480px){#task{top:72px}#note{bottom:12px;max-width:47vw}#stick{width:96px;height:96px}#stick i{inset:24px}}
+
+header{pointer-events:none}#clock,#task{pointer-events:none}
+#clock{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-radius:22px;background:#194b47;color:white;padding:9px 23px;text-align:center;z-index:4;box-shadow:0 4px 0 #0002;white-space:nowrap}
+#time{color:#ffde88;font-size:22px;font-variant-numeric:tabular-nums}
+#points{margin-left:14px;font-size:14px}
+#clock.urgent{background:#b3352c}
+#pause{margin-left:auto}#cash{color:#b03f29}
+#task{top:88px;line-height:1.75}#task em{font-style:normal;color:#b34431}
+#help{position:fixed;bottom:20px;right:calc(3% + 195px);background:#176966;color:white;padding:16px}
+#action{min-width:182px}
+button:disabled{filter:saturate(.35);cursor:default;opacity:.8}
+.sheet{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:#102f364f;overflow:auto}
+.sheet article{border-radius:27px;border:3px solid #fffef6;background:#fff9eb;color:#203e40;width:min(445px,100%);padding:24px;text-align:center;box-shadow:0 10px 0 #17414033,0 25px 70px #10332942}
+#menu{background:linear-gradient(0deg,#103e4855,transparent 60%);align-items:end;padding-bottom:4vh}
+#menu article{width:min(510px,100%);padding:18px;background:#fff9ebf5}
+small{letter-spacing:.15em;font-weight:800;font-size:11px;color:#a84430}
+h1{margin:4px 0 8px;font-size:32px;letter-spacing:.07em}
+.sheet p,#receipt{line-height:1.65;font-weight:500}
+#best{display:block;color:#12746a;font-size:13px;margin:0 0 12px}
+.buttons{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.buttons button,.buttons a{background:#ede4d4;border:0;padding:12px 16px;font-size:14px}
+.buttons .primary{color:white;background:#c94734}
+#game{background:#10343b85}#game article{margin-top:38px}
+#board{height:150px;border-radius:18px;background:#e3eee4;position:relative;overflow:hidden;display:grid;place-items:center}
+#feedback{font-size:14px;min-height:24px;margin:12px 0;color:#ab4029}
+.track{position:absolute;left:6%;width:88%;height:28px;top:60px;background:#c3d2c8;border-radius:14px}
+.zone{height:100%;position:absolute;background:#128375;border-radius:12px}
+.zone:after{content:"";position:absolute;left:40%;width:20%;height:100%;background:#ffce48}
+.pin{position:absolute;top:-14px;height:56px;width:6px;background:#cc3924;box-shadow:0 0 0 2px white;transform:translateX(-50%);border-radius:8px}
+#scoops{position:absolute;inset:0 6%}
+.scoop,.cone{position:absolute;transform:translateX(-50%)}
+.scoop{border:2px solid #ffffffb0;border-radius:50%;width:39px;height:35px;box-shadow:inset -5px -5px 0 #6a303221}
+.cone{bottom:5px;left:50%;width:41px;height:42px;background:#d98d43;clip-path:polygon(0 0,100% 0,50% 100%)}
+#pattern{display:flex;gap:6px;font-size:24px;line-height:1.4}
+#pattern span{color:#778987;padding:2px 6px}
+#pattern .current{color:white;border-radius:8px;background:#15776e}
+#pattern .done{color:#168d65;background:#bfe1c7;border-radius:8px}
+#arrows{display:flex;gap:8px}#arrows button{padding:10px 16px;font-size:21px;touch-action:manipulation}
+#photo{z-index:5}#photo article{border-radius:20px}#shot{border-radius:10px}
+@media(pointer:coarse),(max-width:820px){
+  #action,#help{font-size:13px;min-width:134px;right:16px;padding:12px;bottom:19px}
+  #help{bottom:76px}#pause{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+  #clock{top:69px;left:3%;transform:none;padding:7px 12px}
+  #time{font-size:18px}#points{font-size:12px;margin-left:8px}
+  #task{top:69px;font-size:12px}#note{bottom:143px}
+  #game{padding:10px}#game article{padding:15px;margin-top:65px}
+  .buttons{gap:7px}.buttons button,.buttons a{padding:11px;font-size:13px}
+  #menu article{padding:14px}#menu p{font-size:13px}#menu h1{font-size:26px}
+  footer{display:none}
+}
+@media(max-height:520px){
+  .sheet article,#game article,#menu article{padding:10px 16px;margin:0}
+  #game article{width:min(410px,62vw)}
+  #clock{left:2%;top:66px;transform:none;padding:6px}
+  #note{bottom:6px}#board{height:132px}#feedback{min-height:17px;margin:4px 0}
+  .sheet h2,.sheet p{margin:3px 0;font-size:13px}
+  #photo img{max-height:42vh}
+}
+body:has(#menu:not([hidden])) header a{position:relative;z-index:1}
+@media(min-aspect-ratio: 123/100) and (min-width:810px){
+  #menu{align-items:center;justify-items:start;padding-left:5%;background:linear-gradient(90deg,#133c4745,transparent 70%)}
+  #menu article{width:min(43vw,485px);padding:26px 16px}
+}
+body:has(#game:not([hidden])) #pause{z-index:3;position:relative}
+@media(max-width:820px),(pointer:coarse){
+  body:has(#game:not([hidden])) #pause{position:fixed}
+}
+@media(max-width:390px){
+  #pattern{gap:2px;font-size:21px}
+  #arrows button{padding:9px 12px}
+  #menu .buttons button{padding:10px 8px;font-size:12px}
+}
 </style></head>
 <body>
-<header><a href="../">← 游戏中心</a><div class="pill logo">奥莱漫游日<small>OUTLET DAY</small></div><div class="pill" id="cash">余额 ¥300</div></header>
-<div id="task"></div><div id="note" role="status"></div>
-<footer><div class="pill">WASD / 方向键移动　·　空格选购</div></footer>
-<div id="stick"><i></i></div><button id="action">查看路线</button>
-<section id="photo" hidden><article><img alt="今天和朋友的喷泉合照" id="shot"><h2>今天，我们满载而归！</h2><p id="receipt"></p><a id="save" download="奥莱漫游日.jpg">保存合照</a> <button id="again">再逛一次</button></article></section>
-<script src="../cloud-salvage/three.min.js"></script><script src="day.js"></script>
+<header><a href="../">← 游戏中心</a><button id="pause" hidden>Ⅱ 暂停</button><div class="pill" id="cash">余额 ¥300</div></header>
+<div id="clock" hidden><strong id="time"></strong><span id="points"></span></div>
+<div id="task" hidden></div><div id="note" role="status" hidden></div>
+<footer hidden id="controls"><div class="pill">WASD / 方向键移动　·　空格互动　·　P 暂停</div></footer>
+<div id="stick" hidden><i></i></div>
+<button id="help" hidden>搭子捡券</button>
+<button id="action" hidden>冲刺</button>
+<section id="menu" class="sheet">
+  <article>
+    <small>OUTLET DAY　/　双人同行</small>
+    <h1>奥莱漫游日</h1>
+    <p>靠近价牌挑战折扣，冲刺穿过人群，捡金券加预算。<br>打烊前买齐三件，跑到喷泉合影！</p>
+    <strong id="best"></strong>
+    <div class="buttons"><button id="start" class="primary">开抢 · 45 秒</button><button id="hard">高手 · 25 秒</button><button id="free">悠闲逛街</button></div>
+  </article>
+</section>
+<section id="break" class="sheet" hidden>
+  <article><h2 id="breakTitle"></h2><p id="summary"></p>
+  <div class="buttons"><button class="primary" id="resume">继续</button><button id="retry">重开</button><button id="quit">选模式</button></div></article>
+</section>
+<section id="game" class="sheet" hidden>
+  <article>
+    <small id="shopName"></small><h2 id="gameTitle"></h2>
+    <p id="rule"></p>
+    <div id="board"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="buttons"><button id="leave">返回街上</button><button class="primary" id="hit"></button></div>
+  </article>
+</section>
+<section id="photo" hidden><article><img alt="今天和朋友的喷泉合照" id="shot"><h2 id="result"></h2><p id="receipt"></p><div class="buttons"><a id="save" download="奥莱漫游日.jpg">保存合照</a><button id="again">再来一局</button><button id="modes">选模式</button></div></article></section>
+<script src="../cloud-salvage/three.min.js"></script><script src="day.js?v=arcade2"></script>
 </body></html>
