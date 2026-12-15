@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100f0c" />
+    <link rel="icon" href="data:," />
+    <title>九龍寨城 ｜ 人形　04A.1</title>
+  </head>
+  <body>
+    <canvas id="screen" tabindex="0"></canvas>
+    <div id="film"></div>
+    <header>
+      <div class="logo">
+        <b>九龍<br />寨城</b>
+        <h1>人形</h1>
+        <small>PROTOTYPE<br />04A.1</small>
+      </div>
+      <nav id="rooms"></nav>
+      <div class="tools">
+        <label class="locale"
+          ><span id="langName"></span
+          ><select data-language></select
+        ></label>
+        <button id="full"></button>
+      </div>
+    </header>
+    <div id="status" role="status">人 形　·　04A.1</div>
+    <div id="hud">
+      <div class="subject">
+        <div class="info">
+          <small id="count"></small>
+          <div><strong id="name"></strong><span id="height"></span></div>
+        </div>
+        <div class="people"><button id="previous"></button><button id="next"></button></div>
+      </div>
+      <div class="density">
+        <label for="alpha"><span id="opacity"></span><output id="percent"></output></label>
+        <input type="range" id="alpha" min="10" max="100" value="73" />
+      </div>
+    </div>
+    <div id="hint"></div>
+    <footer>
+      <div class="track">
+        <button id="play"></button>
+        <time id="clock"></time>
+        <input type="range" id="timeline" min="0" max="1000" value="0" />
+        <time id="length"></time>
+      </div>
+      <div id="actions"></div>
+      <div class="camera"><button id="orbit"></button><button id="reset"></button></div>
+    </footer>
+    <button id="hide"></button>
+    <script type="module" src="/src/figure/main.ts"></script>
+  </body>
+</html>

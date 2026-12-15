@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Keyboard Skies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2d26">
+<meta name="description" content="Run across mechanical keys, leap over chocolate, and race your best time through 15 floating courses. A free browser game for desktop and mobile.">
+<link rel="canonical" href="https://kevintngo.github.io/keyboard-skies/">
+<meta property="og:site_name" content="Keyboard Skies">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keyboard Skies">
+<meta property="og:description" content="One small rabbit. Fifteen floating keyboards. How fast can you reach the last arch?">
+<meta property="og:url" content="https://kevintngo.github.io/keyboard-skies/">
+<meta property="og:image" content="https://kevintngo.github.io/keyboard-skies/social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rabbit with flying goggles and a red scarf on a keyboard between floating forests.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyboard Skies">
+<meta name="twitter:description" content="Run, jump and race through 15 floating keyboards in your browser.">
+<meta name="twitter:image" content="https://kevintngo.github.io/keyboard-skies/social.jpg">
+<meta name="twitter:image:alt" content="A rabbit courier on a giant mechanical keyboard above the clouds.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>%styles%</style></head><body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="bolt" viewBox="0 0 47 38">
+<path d="M3 7h21l-5.2 6.4h-7A9.5 9.5 0 0 1 3 7Zm6 9h8l-4 5a7.5 7.5 0 0 1-4-5Z" fill="currentColor"/>
+<path d="M30 2h13L31 16h10L18 36l6-15h-9Z" stroke="currentColor" stroke-linejoin="round" fill="currentColor"/></symbol>
+<symbol id="cup" viewBox="0 0 30 30"><path d="M7.5 6H3c0 6 2 9 7 9M22 6h5c0 6-2 9-7 9M15 17v6m-5 2h10" stroke-width="2.2"/>
+<path d="M8 4h14c.3 7.5-2 14-7 14S7.8 12 8 4Z" fill="currentColor"/></symbol>
+<symbol id="bag" viewBox="0 0 28 28"><path d="M10.5 5V4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1M5 20V12a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v8q0 4-4 4H9q-4 0-4-4Z"/><path d="M9 23v-6q0-2 2-2h6q2 0 2 2v6M12 10h4m-7 8h10"/></symbol>
+<symbol id="loud" viewBox="0 0 28 28"><path d="M4 11h4l6-6v18l-6-6H4ZM18.5 10c2.3 2 2.3 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 28 28"><path d="M4 11h4l6-6v18l-6-6H4ZM19 11l6 6m0-6-6 6"/></symbol>
+<symbol id="pause" viewBox="0 0 28 28"><path stroke-width="4.4" d="M9 6.5v15m10-15v15"/></symbol>
+<symbol id="cross" viewBox="0 0 28 28"><path d="m6 6 16 16M22 6 6 22"/></symbol>
+<symbol id="wing" viewBox="0 0 50 19"><path fill="currentColor" stroke="none" d="M49 14C30 2 9 7 0 0c5 11 24 7 39 13-11-2-18 0-26-3 8 9 22 1 36 4Z"/></symbol>
+</svg>
+<main id="play" aria-label="Keyboard Skies">
+<canvas id="sky" aria-label="Rabbit courier on a floating keyboard. Run to the golden arch. Move with arrows or w, a, s, d. Jump with space. Hold shift to slow. Escape pauses."></canvas>
+<div id="shade"></div>
+<header>
+ <section class="stats">
+  <div class="speed"><svg aria-hidden="true"><use href="#bolt"/></svg><strong id="speed">0</strong><span>Speed</span></div>
+  <div class="level"><span id="level">Level 1</span><div class="xp"><div id="exp"></div></div></div>
+ </section>
+ <section class="stage" aria-label="Stage progress">
+  <div class="eyebrow"><svg aria-hidden="true"><use href="#wing"/></svg><span id="stage">Stage 1</span><svg aria-hidden="true"><use href="#wing"/></svg></div>
+  <h1 id="name">Pistachio pines</h1>
+  <div id="road" aria-label="Stage progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+     <div id="done"><span id="mini"></span></div>
+     <svg id="finish" viewBox="0 0 24 27" aria-hidden="true"><path d="M4 26V3" fill="none" stroke="#ffedb2" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4q5-3 10 0t8 0l-4 5 3 5q-4 2-9-.5T5 14" fill="#ffcf68"/><circle cx="4" cy="3" r="2.5" fill="#fff3ca"/></svg>
+    </div>
+ </section>
+ <section class="tools">
+  <div class="score"><svg aria-hidden="true"><use href="#cup"/></svg><span id="wins">0</span><span class="sr"> wins</span></div>
+  <i></i>
+  <button id="shop" aria-label="Upgrades" title="Upgrades (u)"><svg aria-hidden="true"><use href="#bag"/></svg></button>
+  <button id="audio" aria-label="Mute sound" title="Mute sound (m)"><svg aria-hidden="true"><use href="#loud"/></svg></button>
+  <button id="menu" aria-label="Pause" title="Pause (escape)"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+ </section>
+</header>
+<div id="hint" aria-hidden="true"><span><kbd>w</kbd><kbd>a</kbd><kbd>s</kbd><kbd>d</kbd> Move</span><span><kbd>space</kbd> Jump</span><span><kbd>shift</kbd> Slow</span></div>
+<div id="pad">
+ <div id="joystick" role="group" aria-label="Drag to move. Release to stop.">
+  <svg viewBox="0 0 124 124" aria-hidden="true"><path d="m54 17 8-6 8 6m37 37 6 8-6 8m-53 37 8 6 8-6m-53-53-6 8 6 8"/></svg>
+  <div id="thumb"></div>
+ </div>
+ <button id="hop">Jump</button>
+</div>
+<div id="notice" role="status"></div><div id="pop"></div><div id="fade"></div>
+</main>
+<dialog id="book" aria-labelledby="heading"><div id="panel"></div></dialog>
+<div id="loading" role="status"><img src="%logo%" alt="Keyboard Skies" fetchpriority="high"><span>Loading the course…</span><button hidden>Try again</button></div>
+<noscript>Enable JavaScript to play Keyboard Skies.</noscript>
+<script>%game%</script></body></html>

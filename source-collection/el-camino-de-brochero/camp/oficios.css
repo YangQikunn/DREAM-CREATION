@@ -1,0 +1,83 @@
+/* Trabajo en el escenario. Dejar siempre libre la zona de interacción. */
+#andar[hidden],#orienta[hidden],#lugares[hidden]{display:none!important}
+body[data-job] :is(#help,#prompt,#stam,#pulse,#dash),body[data-job]:not([data-tools=drive]) #act{display:none!important}
+body[data-job]:not([data-job=lamp],[data-job=mates],[data-job=water],[data-job=cart]) :is(#mark,#mini){display:none!important}
+body[data-job] #center{width:min(390px,50vw);max-width:none;bottom:5vh;gap:0;pointer-events:none}
+body[data-job] #goal{max-width:min(365px,55vw);padding:12px 16px}
+body[data-job] #goal h2{font-size:clamp(20px,1.9vw,30px)}
+body[data-job] #track{margin-top:8px}
+body[data-job] #orienta,body[data-job] #bar{width:100%;max-width:none;min-width:0;border:1px solid #eed1a573;background:linear-gradient(105deg,#141d1af7,#24221bf5);box-shadow:0 4px 16px #0c140f38}
+body[data-job] #orienta{position:relative;text-align:center;padding:11px 14px 13px;border-radius:7px;color:#ffdfa7}
+#orienta.metering:after{content:"";position:absolute;bottom:0;left:0;width:var(--fill);height:4px;background:currentColor;border-radius:6px}
+body[data-job] #orienta[data-state=safe]{background:#12382ff7;border-color:#91d0af;color:#c8ffda}
+body[data-job] #orienta[data-state=wind]{background:#47261aef;border-color:#f2b965;color:#ffcc83}
+#signal{font:normal clamp(18px,1.6vw,25px)/1.14 Georgia;text-wrap:balance}
+#pasos{font:14px/1.32 "Segoe UI",Arial,sans-serif;color:#fff9ec;margin-top:4px;text-wrap:balance}
+body[data-job] #bar{padding:6px 12px 9px;border-top:0;border-radius:0 0 6px 6px}
+body[data-job] #center:has(#bar:not([hidden])) #orienta{border-bottom:0;border-radius:7px 7px 0 0;padding-bottom:4px}
+body[data-job] #bt{margin-bottom:6px;font-size:11px;color:#ecd199}
+body[data-job] #line{height:8px}body[data-job] #prog{margin-top:6px}
+body[data-job] #tip{order:-1;margin-bottom:6px;background:#392718ec;color:#fff2ca;font-size:13px}
+body[data-job] #pulse~#tip:not([hidden]){display:block}
+#andar,body[data-job] #power{display:flex;position:fixed;right:5vw;bottom:6vh;width:106px;height:76px;background:linear-gradient(#332d22ee,#171d18fa);border:1px solid #f6d090ca;box-shadow:0 4px 12px #1b120d54,inset 0 0 0 4px #e9c38116;border-radius:24px;align-items:center;justify-content:center;color:#ffe1a5;font:600 15px "Segoe UI",Arial,sans-serif;flex-direction:column;gap:2px;touch-action:none}
+body[data-job] #power.lit,#andar.pressed{background:#23533fed;border-color:#ceffd3;color:#ecffeb}
+body[data-tools=march] #andar{right:auto;left:5vw}
+body[data-tools=escort] #andar{left:calc(50vw - 53px)}
+body[data-tools=power] #power{width:132px}
+body[data-tools=aim] #touch,body[data-tools=escort] #touch,
+body:is([data-tools=power],[data-tools=march]) #stick,body:is([data-tools=axis],[data-tools=steer],[data-tools=drive]) #power{display:none!important}
+body[data-tools=steer] #stick,body[data-tools=both] #stick,body[data-tools=axis] #stick{visibility:visible!important}
+body[data-job] #stick{bottom:4vh;width:102px;height:102px}
+body[data-job] #stick:after{content:"‹　　　　›";color:#f5d79b;position:absolute;font:600 16px Arial;pointer-events:none}
+body[data-job=lamp] #mini,body[data-job=mates] #mini,body[data-job=cart] #mini,body[data-job=water] #mini{top:15vh;bottom:auto}
+body[data-job] #mini{width:clamp(75px,14vh,150px)}
+body[data-job=lamp] #mark{visibility:hidden}
+body[data-job=lamp] #goal{border-color:#ffcd79}
+body[data-job] #touch button,body[data-job] #andar,#lugares button{touch-action:none;-webkit-touch-callout:none}
+#lugares{position:fixed;inset:0;pointer-events:none}
+#lugares .point{position:fixed;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;color:#fff0bf;border-radius:50%;border:1px solid #fff0ce;background:radial-gradient(closest-side,#202419f7 77%,transparent 81%),conic-gradient(#8af7bc var(--contact),#3e3932af 0);font:bold 15px Georgia;box-shadow:0 3px 9px #14100788;pointer-events:auto}
+#lugares .point:before{content:"";position:absolute;inset:-10px}
+body[data-job=candles] #lugares .point:before{inset:-10px -10px -13vh}
+#lugares .point.match{outline:2px solid #ffde7b;outline-offset:3px}
+#lugares .point.done{background:#285444eb;color:#d8ffcc;outline:0;border-color:#a4efbd;pointer-events:none}
+body[data-job] #goal #task{text-wrap:pretty}
+body[data-job] #center:has(#orienta:not([hidden])) #bar #bt span{visibility:hidden}
+body[data-job] #center:has(#orienta:not([hidden])) #bar #bt{height:0;position:relative;justify-content:flex-end;margin:0}
+body[data-job] #bt strong{position:absolute;right:-5px;background:#191e1a;bottom:67px;border-radius:12px;border:1px solid #d6b77585;padding:3px 8px;font-size:11px}
+body[data-job] #bar #bt strong{display:none}
+body[data-job] #orienta[data-total]:not([data-total=""]):before{content:attr(data-total);position:absolute;top:-13px;right:10px;background:#191e1a;border-radius:12px;border:1px solid #d6b77585;padding:3px 8px;font-size:11px;color:#f3ddae}
+body[data-job] #orienta[data-total]:not([data-total=""]){padding-top:15px}
+@media (pointer:coarse),(max-width:860px){
+ body[data-job] #goal{padding:9px 11px;max-width:min(330px,56vw)}
+ body[data-job] #goal h2{font-size:19px}
+ body[data-job] #task{font-size:12.5px;line-height:1.32}
+ body[data-job] #chapter{font-size:9px}
+ body[data-job] #pasos{font-size:13px}
+ body[data-job] #center{width:min(360px,54vw)}
+ body[data-job] #mini{width:78px}
+}
+@media (max-aspect-ratio:1/1){
+ body[data-job] #goal{max-width:62vw}
+ body[data-job] #center{width:min(90vw,380px);bottom:calc(6vh + 99px)}
+ body[data-tools=aim] #center{bottom:8vh}
+ body[data-job] #mini{top:13vh;width:min(21vw,88px)}
+ body[data-job] #stick{width:93px;height:93px;bottom:4.1vh}
+ body[data-job] #power,#andar{bottom:5vh;height:72px}
+ body[data-job] #signal{font-size:19px}
+ body[data-job] #track{margin-top:6px}
+ body[data-job]:not(.watching) #sub:not([hidden]){bottom:calc(6vh + 235px)}
+}
+@media (max-height:510px) and (orientation:landscape){
+ body[data-job] #center{width:min(49vw,355px);bottom:3vh}
+ body[data-job] #goal{max-width:47vw;padding:6px 10px}
+ body[data-job] #goal h2{font-size:16px;margin:2px 0}
+ body[data-job] #track,body[data-job] #chapter,body[data-job] #mini{display:none}
+ body[data-job] #task,body[data-job] #pasos{font-size:11px;margin:1px 0}
+ body[data-job] #signal{font-size:16px}
+ body[data-job] #orienta{padding:6px 8px}
+ body[data-job] #bar{padding:4px 9px 6px}
+ body[data-tools=power] #power,body[data-job] #power,#andar{width:90px;height:62px;font-size:13px}
+ body[data-job] #stick{width:84px;height:84px}
+ #lugares .point{width:33px;height:33px}
+ body[data-tools=aim] #goal{max-width:34vw}
+}

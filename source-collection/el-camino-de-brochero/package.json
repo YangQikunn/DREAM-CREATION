@@ -1,0 +1,19 @@
+{
+  "name": "el-camino-de-brochero",
+  "version": "8.3.0",
+  "private": true,
+  "description": "Aventura histórica argentina en 3D sobre el Cura Brochero y los vecinos de Traslasierra. Jugá desde el navegador, en celular o PC. Hecha con OpenAI Codex, JavaScript y Three.js. Código abierto bajo licencia MIT.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ezefdeil/el-camino-de-brochero.git"
+  },
+  "homepage": "https://ezefdeil.github.io/el-camino-de-brochero/",
+  "scripts": {
+    "build": "node camp/forge.cjs",
+    "test": "node pruebas/oficios.cjs && node pruebas/pruebaobra.cjs && node pruebas/canonizacion.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

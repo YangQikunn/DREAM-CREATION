@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>九龍寨城 ｜ KOWLOON — 坐入啲</title>
+    <meta name="theme-color" content="#0a0d0b" />
+    <meta
+      name="description"
+      content="香港，1989。屋企細，坐入啲啦。 A first-person horror story set in Kowloon Walled City. Play in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="九龍寨城 ｜ KOWLOON — 坐入啲" />
+    <meta
+      property="og:description"
+      content="香港，1989。屋企細，坐入啲啦。 Hong Kong, 1989. Three bowls on the table. Someone else is coming."
+    />
+    <meta property="og:url" content="https://nailai-ai-dll.github.io/kowloon/" />
+    <meta property="og:image" content="https://nailai-ai-dll.github.io/kowloon/wait-for-him.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="九龍寨城 — Supper in Room 204." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="九龍寨城 ｜ KOWLOON — 坐入啲" />
+    <meta
+      name="twitter:description"
+      content="Hong Kong, 1989. Three bowls on the table. Someone else is coming. Play in 繁中 · EN · 简中 · 日本語 · 한국어"
+    />
+    <meta name="twitter:image" content="https://nailai-ai-dll.github.io/kowloon/wait-for-him.jpg" />
+    <meta name="twitter:image:alt" content="九龍寨城 — Supper in Room 204." />
+    <link rel="icon" href="/seal.svg" />
+    <link rel="preload" as="image" href="/photographs/title.webp" />
+  </head>
+  <body data-state="loading">
+    <canvas id="world" data-label="world"></canvas>
+    <div class="shade"></div>
+    <main id="front">
+      <div class="brand" lang="zh-Hant-HK">
+        <h1>
+          <img src="/photographs/title.webp" alt="九龍寨城" /><span class="chop" aria-label="一九八九"
+            >一九<br />八九</span
+          >
+        </h1>
+        <div class="wordmark" lang="en">KOWLOON</div>
+      </div>
+      <div id="loading" role="status">
+        <div>
+          <span id="loadTitle" data-text="loading">Loading the alley</span><output id="percent">0%</output>
+        </div>
+        <div class="track"><i></i></div>
+      </div>
+      <nav id="menu" data-label="menu">
+        <button class="entrance" id="go">
+          <span data-text="start"></span><svg viewBox="0 0 44 16"><path d="M2 8h38M32 2l9 6-9 6" /></svg>
+        </button>
+        <button id="chapter" data-text="continueDinner"></button>
+        <button id="guide" data-text="guide"></button>
+        <button id="options" data-text="settings"></button>
+        <button id="leave" data-text="title"></button>
+      </nav>
+    </main>
+    <aside id="panel" hidden>
+      <button id="close" class="back">
+        <svg viewBox="0 0 26 20"><path d="M24 10H2l8-8M2 10l8 8" /></svg><span data-text="back"></span>
+      </button>
+      <section id="instructions" hidden>
+        <h2 data-text="guide"></h2>
+        <div id="keyboard">
+          <div>
+            <span data-text="move"></span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          </div>
+          <div><span data-text="look"></span><span data-text="mouse"></span></div>
+          <div><span data-text="run"></span><kbd>Shift</kbd></div>
+          <div>
+            <span data-text="crouch"></span
+            ><span><kbd>C</kbd> <span data-text="or"></span> <kbd>Ctrl</kbd></span>
+          </div>
+          <div><span data-text="torch"></span><kbd>F</kbd></div>
+          <div>
+            <span data-text="use"></span
+            ><span><kbd>E</kbd> <span data-text="or"></span> <span data-text="leftClick"></span></span>
+          </div>
+          <div><span data-text="zoom"></span><span data-text="rightClick"></span></div>
+          <div><span data-text="pause"></span><kbd>Esc</kbd></div>
+        </div>
+        <div id="touchHelp" data-text="touchInstructions"></div>
+        <p data-text="guideText"></p>
+      </section>
+      <section id="settings" hidden>
+        <h2 data-text="settings"></h2>
+        <label
+          ><span data-text="language"></span
+          ><select id="locale" data-language data-label="language"></select
+        ></label>
+        <label
+          ><span data-text="vol"></span><output id="volText"></output
+          ><input id="vol" type="range" min="0" max="100" step="1"
+        /></label>
+        <label
+          ><span data-text="sens"></span><output id="sensText"></output
+          ><input id="sens" type="range" min="20" max="200"
+        /></label>
+        <label
+          ><span data-text="fov"></span><output id="fovText"></output
+          ><input id="fov" type="range" min="55" max="90"
+        /></label>
+        <label
+          ><span data-text="exp"></span><output id="expText"></output
+          ><input id="exp" type="range" min="60" max="160"
+        /></label>
+        <label class="quality"
+          ><span data-text="detail"></span
+          ><select id="detail">
+            <option value="0.58" data-text="low"></option>
+            <option value="0.8" data-text="medium"></option>
+            <option value="1" data-text="high"></option></select
+        ></label>
+        <label><span data-text="captions"></span><input id="subtitles" type="checkbox" /></label>
+        <label><span data-text="sway"></span><input id="sway" type="checkbox" /></label>
+        <label><span data-text="steady"></span><input id="steady" type="checkbox" /></label>
+      </section>
+    </aside>
+    <footer>
+      <div class="headphones">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 13v-1a9 9 0 0 1 18 0v1M3 13c-1 1-1 5 0 6l2 1h2v-8H5l-2 1ZM21 13c1 1 1 5 0 6l-2 1h-2v-8h2l2 1Z"
+          />
+        </svg>
+        <span data-text="ear"></span>
+      </div>
+      <div class="edition" lang="en">PROTOTYPE 04A.4 <i></i> 有嘢郁</div>
+    </footer>
+    <div id="tools">
+      <div class="languages">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.3" />
+          <ellipse cx="12" cy="12" rx="4.15" ry="9.3" />
+          <path d="M3.2 9.2h17.6M3.2 14.8h17.6" />
+        </svg>
+        <span id="langName"></span>
+        <svg viewBox="0 0 15 12"><path d="m2 3.5 5.5 5 5.5-5" /></svg>
+        <select id="language" data-language data-label="language"></select>
+      </div>
+      <button id="mute" data-label="mute">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Z" />
+          <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13" />
+          <path class="off" d="m16 9 6 6m-6 0 6-6" />
+        </svg>
+      </button>
+      <button id="full" data-label="full">
+        <svg viewBox="0 0 24 24">
+          <path class="on" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+          <path class="off" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" />
+        </svg>
+      </button>
+    </div>
+    <div id="hud">
+      <div id="keepsake" hidden>
+        <div class="paper-print">
+          <img id="family" alt="" />
+          <div class="dedication" lang="zh-Hant-HK">
+            <span>一九七九年三月十四日</span>
+            <div>阿明今日搬入後房。<br />終於有自己間房喇。</div>
+            <i>龍津樓　204</i>
+          </div>
+        </div>
+        <div class="translation" data-text="inscription"></div>
+      </div>
+      <div id="dot"></div>
+      <button id="prompt"><kbd>E</kbd><span></span></button>
+      <div id="help"></div>
+      <button id="backToTitle" data-text="title"></button>
+      <div id="speech" role="status" aria-live="polite" aria-atomic="true">
+        <span id="speaker"></span><span id="line"></span>
+      </div>
+      <div id="mobile">
+        <button id="pauseTouch" data-label="pause">
+          <svg viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" /></svg>
+        </button>
+        <button id="torchTouch" data-label="torch">
+          <svg viewBox="0 0 24 24"><path d="M10 3h9v5l-2 4v10h-5V12L10 8ZM10 7h9m-5 7v2" /></svg>
+        </button>
+        <button id="duckTouch" data-label="crouch" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 4h18M16 9a1.7 1.7 0 1 1 0-.1M14 12l-6 2 6 3-4 4H6m6-8 4 2 4-1" />
+          </svg>
+        </button>
+        <div id="stick"><i></i></div>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden>
+      <h2 data-text="error"></h2>
+      <p data-text="errorText"></p>
+      <button onclick="location.reload()" data-text="retry"></button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

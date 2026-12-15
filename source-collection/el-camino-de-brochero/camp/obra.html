@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,user-scalable=no"><meta name="description" content="Jugá en tercera persona la historia de José Gabriel Brochero y su comunidad en Traslasierra. Una aventura argentina en 3D para celular y computadora."><meta name="theme-color" content="#192821"><title>Brochero · Los caminos del valle · 8.3 abierta</title>
+<style>
+:root{color-scheme:dark;--cream:#fff0d2;--gold:#f6c579;--border:#ffe2a953;--glass:linear-gradient(104deg,#141913f5,#1d2018da);font-family:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none}body{margin:0;overflow:hidden;background:#191913;color:var(--cream)}button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:0}button:hover{color:#ffd893}button:focus-visible{outline:2px solid var(--gold)}[hidden]{display:none!important}
+#view,#ui,#shade,#enter,#loading{position:fixed;inset:0;width:100%;height:100%}#view{outline:none}#shade{pointer-events:none;background:linear-gradient(#100e0859,transparent 20%,transparent 75%,#18120657),radial-gradient(ellipse,transparent 53%,#24160330)}#ui{pointer-events:none}#ui button,#stick{pointer-events:auto}
+#loading{display:grid;place-content:center;background:#141611;z-index:6;text-align:center;padding:2em;line-height:1.5}
+.kicker,.tag,.key,button.key{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:var(--gold)}
+#enter{background:linear-gradient(90deg,#080c09ed,#16170fba 28%,transparent 70%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:5vw 7vw;text-shadow:0 2px 20px #15130f}
+#enter h1{font:normal clamp(52px,8.8vw,150px)/.95 Georgia,serif;margin:30px 0 5px -.05em;letter-spacing:-.045em}
+#enter h2{font:italic clamp(23px,3.2vw,52px) Georgia,serif;margin:5px 0 5vh;color:#ffdfad}
+#enter p{font:18px/1.47 Georgia,serif;color:#f9eeda;margin:1.8em 0 0;max-width:388px}
+#enter small{position:absolute;bottom:5vh;font-size:12px;color:#e8d8bc;max-width:82vw;line-height:1.5}
+.cta{display:inline-flex;align-items:center;gap:40px;padding:17px 24px;color:#231b0f;background:linear-gradient(105deg,#f9dda3,#e1b36b);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1px solid #ffe5af}
+.cta:hover{background:#ffdf9f;color:black}#fresh{margin:18px 0 0;text-decoration:underline;text-underline-offset:5px;color:#f6e6c7}
+#goal{position:absolute;top:3.6vh;left:2.8vw;max-width:min(410px,53vw);background:var(--glass);padding:16px 22px 18px;border-left:2px solid #ecc181;box-shadow:0 6px 26px #20130a29}
+#goal h2{font:normal clamp(20px,2.1vw,36px)/1.1 Georgia;margin:6px 0}
+#task{color:#f5ecda;font-size:14px;line-height:1.45}#track{display:flex;gap:4px;margin-top:12px}#track i{height:3px;flex:1;background:#ffefd12e}#track i.ok{background:#f2c981}
+#tools{display:flex;gap:8px;position:absolute;right:2.8vw;top:3.6vh}
+#tools button,.round{border:1px solid var(--border);background:#141711dc;border-radius:50%;width:42px;height:42px;font:20px Georgia;display:grid;place-items:center}
+#tools svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mini{position:absolute;right:3vw;bottom:6vh;width:clamp(134px,21vh,204px);aspect-ratio:1;border-radius:50%;outline:1px solid #eed4a9;box-shadow:0 0 0 5px #151b1499,0 6px 22px #0c0c0855}
+#mark{position:absolute;transform:translate(-50%,-100%);text-align:center;filter:drop-shadow(0 2px 6px #0006)}
+#mark span{background:#15160fe0;padding:6px 10px;font:14px Georgia;display:inline-block;white-space:nowrap;border:1px solid var(--border)}
+#mark i{display:block;margin:9px auto 3px;width:11px;height:11px;transform:rotate(45deg);outline:1px solid #fff0bf;outline-offset:3px;background:#ffbc55}
+#help{position:absolute;bottom:3.6vh;left:3vw;font-size:12px;line-height:2;color:#fff6e3;text-shadow:0 1px 4px #000;background:#191b1494;padding:8px 14px}
+kbd{font-family:inherit;border:1px solid #fff2dd73;padding:2px 6px;background:#191c16ae;color:#fff4d8;border-radius:3px;margin-right:4px;font-size:11px}
+#center{position:absolute;bottom:5.7vh;left:50%;transform:translateX(-50%);width:max-content;max-width:47vw;display:flex;align-items:center;flex-direction:column;gap:9px}
+#tip,#prompt,#bar{background:var(--glass);box-shadow:0 5px 18px #18150e42;border:1px solid var(--border);padding:12px 18px;text-align:center}
+#tip{font-size:14px;border-left:2px solid var(--gold);line-height:1.38}#prompt{font:18px Georgia;display:flex;align-items:center;gap:12px}#prompt b{font:bold 14px "Segoe UI";display:inline-block;background:var(--gold);color:#241b0d;padding:5px 10px;border-radius:3px}
+#bar{width:340px;max-width:45vw}#bt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:11px}#line{background:#45453b;height:12px;position:relative}#zone,#pin{position:absolute;height:100%}#zone{background:#74b892;box-shadow:inset 0 0 0 1px #bcf4c290}#pin{transform:translateX(-50%);height:22px;width:4px;top:-5px;background:#fff5c5;box-shadow:0 0 6px #251a08}
+#prog{height:4px;background:#fbe6ba24;margin-top:13px}#prog i{display:block;background:#eec584;height:100%}
+#stam{height:4px;background:#0007;margin-top:4px}#stam i{display:block;background:#a1cdb0;height:100%}
+#pause{position:absolute;inset:0;display:grid;place-items:center;background:#070b0869;backdrop-filter:blur(3px);pointer-events:auto}#pause article{padding:25px 30px;background:var(--glass);max-width:min(510px,94%);border:1px solid var(--border);max-height:95vh;overflow:auto;touch-action:pan-y}#pause h2{font:30px Georgia;margin:10px 0}#pause p{color:#ebdec8;font-size:15px;line-height:1.5}#pause a{color:var(--gold);pointer-events:auto}
+#touch{display:none}#stick{position:absolute;left:5vw;bottom:8vh;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;background:#13171064;border:1px solid var(--border)}#stick i{width:43px;height:43px;border-radius:50%;background:#ffe6bacf}
+#act,#power,#dash{position:absolute;right:4vw;bottom:9vh;border-radius:50%;width:62px;height:62px;border:1px solid var(--border);background:#191d16dc;color:#ffdda0;font:600 12px "Segoe UI"}#power{width:80px;height:80px;bottom:5vh}#act{right:calc(4vw + 87px);bottom:13vh}#dash{bottom:calc(6vh + 90px);height:50px;width:50px}
+@media(pointer:coarse),(max-width:860px){#touch{display:block}#help{display:none}#goal{padding:9px 13px;max-width:52vw}#goal h2{font-size:20px}#task{font-size:12px}#tools button{width:34px;height:34px}#mini{width:98px;top:17vh;bottom:auto}#center{bottom:4vh;max-width:44vw}#prompt,#tip,#bar{padding:7px 10px;font-size:13px}#bt{font-size:12px}#enter p{font-size:16px}#enter h1{margin-top:16px}#enter small{bottom:3vh}}
+@media(max-height:550px){#enter p,#enter small{display:none}#enter h1{font-size:14vh}#enter h2{font-size:7vh}#enter h2{margin-bottom:6vh}#goal{max-width:41vw}#goal h2{font-size:18px}#goal .kicker{font-size:9px}#track{margin-top:6px}#mini{width:84px}#stick{width:86px;height:86px}#power{width:66px;height:66px}#act{right:calc(4vw + 70px);width:52px;height:52px}#dash{bottom:calc(6vh + 70px)}#mark span{font-size:11px}}
+@media(max-aspect-ratio:1/1){#goal{max-width:61vw}#tools{gap:3px}#mini{top:12vh}#center{bottom:24%;max-width:85vw}#bar{max-width:80vw}#enter{background:linear-gradient(0deg,#10110fda,#12191866);justify-content:center}#mark span{font-size:12px}#help{display:none}}
+
+@media(min-width:920px){.archview #center{left:3vw;bottom:6vh;transform:none;align-items:start}.archview #help{display:none}}
+@media(max-width:919px) and (orientation:landscape){.archview #center{bottom:2vh}.archview #goal{max-width:32vw}.archview #bar{max-width:39vw}}
+#film{position:absolute;inset:0;pointer-events:none;color:#fff5de;z-index:6;background:linear-gradient(0deg,#110c08c9,transparent 38%,transparent 76%,#100c093d);box-shadow:inset 0 3.5vh #0c0c0b,inset 0 -3.5vh #0c0c0b}
+#legend{position:absolute;bottom:9%;left:6%;width:82%;text-shadow:0 2px 6px #19120c;animation:rise .7s both}
+#year{display:block;color:#ffdb97;letter-spacing:.21em;font:600 clamp(10px,1.3vw,16px) Arial;letter-spacing:.18em;text-transform:uppercase}
+#headline{font:normal clamp(24px,4vw,58px) Georgia;margin:.15em 0}
+#brief{font:normal clamp(13px,1.5vw,20px)/1.35 Georgia;max-width:680px}
+#skip{position:absolute;top:7%;right:3%;background:#181713aa;border:1px solid #f2d7a472;pointer-events:auto;color:#ffedcd;padding:9px 15px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#track{display:flex;gap:3px}#track i{flex:1}#enter{background:linear-gradient(90deg,#110f0cdf,transparent 85%),linear-gradient(0deg,#15100f73,transparent 50%)}
+#pause{z-index:20}body.watching #ui>:not(#pause){display:none!important}body.watching #ui:has(#pause:not([hidden])){z-index:10}body.watching #ui{pointer-events:none}
+#pick{display:block;background:#18211ce0;color:#ffe7bf;border:1px solid #c49d60;padding:10px 13px;margin:0 0 15px;font:15px Georgia;max-width:82vw;cursor:pointer}#sub{position:fixed;bottom:19%;left:50%;transform:translateX(-50%);z-index:14;color:white;background:#171614ed;text-align:center;padding:9px 13px;max-width:72vw;pointer-events:none}body.watching #sub{bottom:5%}#enter{overflow:auto}#menu,#cc{color:#f8cb8c}#enter h2{margin-bottom:4vh}@media(max-height:520px){#enter{padding-top:15px}#enter h1{font-size:12vh}#pick{padding:5px}} #pulse{background:linear-gradient(100deg,#201d16ef,#17231fea);color:#ffe2ae;min-width:min(305px,42vw);padding:11px 18px;text-align:center;border-top:1px solid #dbb97e;border-bottom:1px solid #a08252;box-shadow:0 4px 17px #10090050}
+#pulse b{font:18px Georgia}#pulse small{font-size:13px;color:#eee7d5}
+#pulse div{display:flex;justify-content:center;gap:5px;margin:7px 0}#pulse i{width:18px;height:6px;transform:skew(-20deg);background:#73574a}
+#pulse i.on{background:#8bd3ac;box-shadow:0 0 5px #6fc69c46}#pulse.warn i.on{background:#f6af64}
+#pulse.warn b{color:#ffd49e}#pulse:not([hidden])~#tip{display:none}
+@media(max-width:860px),(max-height:520px){#pulse{padding:6px;min-width:32vw}#pulse small{font-size:11px}#pulse b{font-size:15px}}
+#film.dialogue #legend{display:none}#film #skip{cursor:pointer}
+#power.lit{background:#204b36e8;box-shadow:0 0 0 3px #bee0a951;border:1px solid #c1eeac;color:#ecffdb}#returnLamp{color:#ffe7ba;border:1px solid #b4945c;padding:10px 14px;background:#6b502f44}
+ @media(pointer:coarse){#pause p,#pause h2,#enter,#enter *{touch-action:pan-y}#pause article{padding:16px 18px}#pause p{font-size:13px}#pause h2{font-size:24px;margin:4px 0 12px}#mark span{font-size:12px}}
+ @media(pointer:coarse) and (orientation:portrait){
+ #center{bottom:calc(6vh + 134px);max-width:80vw}#pulse{min-width:50vw;padding:7px 12px}
+ #goal{max-width:58vw;padding:10px}#goal h2{font-size:19px}#task{font-size:12px;line-height:1.33}#goal .kicker{font-size:10px}#track{margin-top:9px}
+ #tools{gap:5px}#tools button{width:33px;height:33px}#mini{width:clamp(73px,22vw,95px);top:15vh}
+ #bar{width:min(68vw,315px);max-width:72vw}#stick{bottom:5vh;width:99px;height:99px}
+ #power{width:73px;height:73px;bottom:4vh}#dash{bottom:calc(4vh + 80px)}
+ #act{bottom:calc(4vh + 27px);right:calc(4vw + 81px);width:58px;height:58px}
+ #sub{bottom:calc(6vh + 204px);max-width:88vw;width:max-content;font-size:12px}
+ }
+ @media(pointer:coarse) and (max-height:470px){#mini{top:21vh;width:70px}#center{bottom:4vh}#pulse{padding:4px 10px}#goal .kicker{font-size:9px}#task{font-size:11px}}
+ @media (orientation:portrait){#legend{width:87%;bottom:11%}#year{font-size:10px;letter-spacing:.11em}#headline{font-size:clamp(21px,6.3vw,34px)}#brief{font-size:13px}#skip{top:5.3%;font-size:13px;padding:8px 12px}body.watching #sub{font-size:12px;bottom:4%;padding:6px 10px}body.watching:has(#sub:not([hidden])) #legend{bottom:16%}}
+@media (max-height:480px) and (orientation:landscape){#legend{bottom:7%;width:75%}#headline{font-size:21px}#brief{font-size:11px}#year{font-size:9px}#skip{font-size:12px}body.watching:has(#sub:not([hidden])) #legend{bottom:18%}}
+#soundBoard{position:fixed;margin:auto;padding:clamp(16px,3.2vh,28px) clamp(17px,4vw,32px);color:#f7eacf;background:radial-gradient(ellipse at 85% 0%,#353d30,transparent 65%),#151c18;border:1px solid #aa9262;width:min(450px,94vw);max-width:94vw;max-height:94vh;max-height:94dvh;overflow-y:auto;box-shadow:0 18px 82px #090e0acd;border-radius:6px;overscroll-behavior:contain}
+#soundBoard::backdrop{background:#090f0bd6;backdrop-filter:blur(5px)}
+#soundBoard,#soundBoard *{touch-action:pan-y}
+#soundBoard button{font:600 13px 'Segoe UI',Arial,sans-serif;min-height:32px;touch-action:manipulation}
+#soundBoard button:hover{color:white}
+#soundBoard button:focus-visible,#soundBoard input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.headMix{position:relative}.headMix .kicker{font-size:9px;letter-spacing:.18em;padding-right:22px}
+#mixHeading{font:normal 36px/1.15 Georgia,serif;margin:5px 0 14px}
+#audioX{position:absolute;right:-3px;top:-6px;width:35px;color:#e9d3ab;font:26px Georgia!important}
+.scoreInfo{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f2ce883d;border-bottom:1px solid #f2ce883d;margin-bottom:12px}
+.scoreInfo>span{font-size:24px;color:#dfaf6c}.scoreInfo small{font-size:9px;color:#c0b99c;letter-spacing:.1em;display:block}
+#nowPlaying{font:17px Georgia;display:block;margin-top:3px;color:#ffe3af}
+#off,.sample{margin-left:auto;color:#ffda9e;border:1px solid #efcf925e;border-radius:3px;padding:3px 9px}
+#off[aria-pressed=true],.sample[aria-pressed=true]{background:#ecc888;color:#171c14}
+#soundBoard .sample:disabled{opacity:.52}
+.mixRow{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:9px;padding-top:2px}
+.mixRow>label{font-size:15px;font-weight:500;line-height:26px}
+.mixRow>output{font-size:13px;font-variant-numeric:tabular-nums;color:#efc789;text-align:right;min-width:46px}
+#soundBoard .sample{min-height:27px;font-size:12px;min-width:61px}
+#soundBoard .mixRow input{grid-column:1/-1;width:100%;height:29px;border:0;appearance:none;-webkit-appearance:none;touch-action:none;margin:0;cursor:pointer;background:transparent;--goldbar:#e6b66c}
+#soundBoard .mixRow:first-child input{--goldbar:#9ac2a3}
+.mixRow input::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--goldbar) var(--value),#55594b var(--value))}
+.mixRow input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#fff1d6;border-radius:50%;width:17px;height:17px;margin-top:-6px;box-shadow:0 1px 4px #0e130c99}
+.mixRow input::-moz-range-track{height:5px;border-radius:6px;background:#55594b}
+.mixRow input::-moz-range-progress{background:var(--goldbar);height:5px}
+.mixRow input::-moz-range-thumb{background:#fff1d6;border-radius:50%;width:17px;height:17px;border:none}
+.duck{position:relative;display:flex;gap:11px;align-items:center;min-height:40px;font-size:14px;cursor:pointer}
+.duck input{position:absolute;opacity:0}
+.duck i{width:35px;min-width:35px;height:21px;border-radius:19px;background:#52594e;padding:3px;transition:background .18s}
+.duck i:before{display:block;content:"";height:15px;width:15px;background:#fff2d4;border-radius:50%;transition:transform .18s}
+.duck input:focus-visible+i{outline:2px solid #fff2d4}.duck input:checked+i{background:#537f65}.duck input:checked+i:before{transform:translateX(14px)}
+#saveAudio{font-size:12px;color:#b6bdab;padding:4px 0 13px}#soundBoard.quiet #saveAudio{color:#f4cb87}
+.soundFoot{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #e7c8913d;padding-top:14px}
+#audioDefault{color:#d3c8b1}#soundBoard #audioDone{border-radius:3px;padding:11px 33px;background:#f1ca87;color:#1b1f16;font-weight:700}
+#audioMenu,#audioFilm{display:flex;align-items:center;gap:7px;padding:10px 14px;font-size:14px;background:#171e19d4;border:1px solid #ecd19b96;border-radius:3px;color:#ffe2ad;pointer-events:auto}
+#audioMenu{margin-top:14px}#audioFilm{position:absolute;left:3%;top:7%;min-height:36px}
+#audioMenu svg,#audioFilm svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#audioPaused{color:var(--gold);margin-right:18px}#mute.silent{background:#764833}
+#mute.silent::after{content:"";position:absolute;display:block;width:23px;height:2px;transform:rotate(-48deg);background:#ffe6b5;box-shadow:0 0 3px #402c1b}
+@media(max-height:690px){#soundBoard{padding-top:14px;padding-bottom:13px}#mixHeading{font-size:28px;margin:2px 0 8px}.scoreInfo{padding:7px 0;margin-bottom:5px}.mixRow{padding:0}#soundBoard .mixRow input{height:26px}.duck{min-height:33px}#saveAudio{padding:2px 0 9px}.soundFoot{padding-top:9px}}
+@media(max-width:450px){#soundBoard{padding-left:17px;padding-right:17px}#audioFilm{top:5.3%;font-size:13px;padding:8px 10px}.scoreInfo{gap:7px}#off{font-size:12px!important;padding:3px 6px}#nowPlaying{font-size:16px}.scoreInfo small{font-size:8px}.duck{font-size:13px}#enter small{position:static;margin-top:22px}#enter{justify-content:safe center}#audioMenu{margin-top:11px}}
+@media(max-height:520px) and (orientation:landscape){#soundBoard{width:min(720px,94vw);padding:10px 20px}#soundBoard .kicker{display:none}#mixHeading{font-size:22px;line-height:1.3;margin:0}.scoreInfo{margin:0 42px 3px 120px;border-top:0;border-bottom:0;padding:0;min-height:30px}.headMix{position:absolute;top:10px;left:20px;right:16px;pointer-events:none}#audioX{pointer-events:auto}.scoreInfo small{display:none}#sliders{display:grid;column-gap:30px;grid-template-columns:1fr 1fr}.mixRow>label{font-size:13px}.duck{position:absolute;left:calc(50% + 16px);top:160px;font-size:12px}.soundFoot{padding-top:6px}#soundBoard #audioDone{padding:7px 36px}#saveAudio{font-size:11px;padding:3px 0 4px}#enter{justify-content:safe center}#audioMenu{position:absolute;top:20px;right:16px}}
+#roadPause{color:#dfd7c4;font:14px/1.42 system-ui}#roadPause strong{font:23px Georgia;color:#f6d89f}
+#roadProgress{color:#f5cd8a;margin-top:5px}#profile{display:block;width:100%;margin:10px 0}
+.crossing #mini{pointer-events:auto;cursor:pointer}.crossing #act.lit{background:#32614eee}
+.crossing #goal{width:min(390px,52vw)}.crossing #track{display:none}
+#travelStatus{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 13px Arial;color:#ffd58d;padding:10px 0;width:100%;border-bottom:3px solid #eac58d35;white-space:nowrap}
+#kmLine{position:absolute;bottom:-3px;left:0;height:3px;background:#ffd58d}
+.crossing #roadPause:not([hidden])~p{display:none}
+@media(max-width:700px){.crossing #goal{width:59vw;max-width:59vw}#travelStatus{font-size:11px;padding:7px 0}.crossing #goal .kicker{letter-spacing:.09em}.crossing #mark{opacity:.91}}
+@media(max-height:480px){#travelStatus{font-size:11px;padding:5px 0}.crossing #goal{max-width:39vw}}
+#partyCount{margin-top:7px;color:#a8e2bc;font:600 12px Arial;letter-spacing:.02em}@media(max-height:480px){#partyCount{font-size:10px;margin-top:4px}}
+
+#persona{display:flex;position:absolute;left:5vw;bottom:14%;gap:clamp(10px,1.2vw,20px);align-items:center;padding:9px 18px 9px 10px;background:linear-gradient(107deg,#161a17fa 0%,#21211aeb 90%,#211e17b8);border-left:2px solid #ddb170;box-shadow:0 3px 24px #150e0730;max-width:89vw;text-align:left}
+#persona[hidden],#persona img[hidden]{display:none}
+#persona img{width:clamp(74px,8vw,125px);height:clamp(88px,9.4vw,146px);border:1px solid #c1a780;object-fit:cover;object-position:center 26%}
+#persona #cat{object-position:42% 26%}
+#persona small,#persona strong,#persona span{display:block}
+#persona strong{font:clamp(17px,2.2vw,32px)/1.14 Georgia;color:#fff1d8;margin:5px 0}
+#persona small{font:600 clamp(10px,.93vw,13px) system-ui;letter-spacing:.105em;text-transform:uppercase;color:#efc47b}
+#persona span{font:clamp(11px,1vw,15px)/1.25 system-ui;color:#d9d0bd}
+@media(orientation:portrait){#persona{bottom:18%;left:5%;padding:6px 11px 6px 7px}#persona strong{font-size:clamp(16px,4.8vw,25px)}#persona small{font-size:9px}#persona img{width:18vw;height:22vw}}
+@media(max-height:490px){#persona{bottom:22%;padding:4px 12px 4px 6px}#persona img{width:52px;height:62px}#persona strong{font-size:18px;margin:1px 0}#persona small{font-size:9px}#persona span{font-size:10px}}
+
+
+#setback{position:fixed;pointer-events:none;z-index:12;left:50%;transform:translate(-50%,0);bottom:10%;color:#ffecd0;min-width:270px;max-width:90vw;width:max-content;padding:11px 22px 14px;background:linear-gradient(125deg,#241b13ee,#161b19f2);box-shadow:0 6px 21px #1e130e35;text-align:center;border-top:1px solid #dbaa70}
+#setback strong{display:block;font:22px Georgia;color:#ffcf93}#setback span{font:14px system-ui;display:block;margin-top:4px}
+#setback i{position:absolute;inset:auto 0 0 0;height:3px;background:#e9b772;transform-origin:left}
+body.falling #center,body.falling #mini,body.falling #help,body.falling #touch{visibility:hidden}
+body.falling #goal{opacity:.21}
+@media(max-width:670px),(max-height:460px){#setback{padding:9px 12px 12px;bottom:6%;min-width:0;width:88vw}#setback strong{font-size:19px}#setback span{font-size:13px}}
+
+#setback[hidden],body:has(#pause:not([hidden])) #setback,body:has(#audioPanel:not([hidden])) #setback{display:none!important}
+</style><style>#passage,#decision{position:fixed;bottom:max(6%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:auto;z-index:10;color:#fff1d4;background:linear-gradient(100deg,#171710f5,#20221cf2);border-top:1px solid #c4a373a6;box-shadow:0 8px 35px #180c003d;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:15px 20px;max-width:94%;width:480px;border-radius:3px}
+#passage[hidden],#decision[hidden],body.watching #passage,body.watching #decision,body:has(#pause:not([hidden])) :is(#decision,#passage),body:has(#audioPanel:not([hidden])) :is(#decision,#passage){display:none!important}
+#passage strong,#decisionText{font:23px/1.15 Georgia,serif;display:block;text-wrap:balance}
+#viaName{display:block;font:700 10px/1.55 system-ui;letter-spacing:1.5px;color:#eebd74;margin-bottom:3px}
+#travelFill{position:absolute;bottom:0;background:#f1bd72;box-shadow:0 0 10px #f3ba6f80;width:100%;height:3px;left:0;transform-origin:left}
+#passage button,#decision button{color:#ffeaca;white-space:nowrap;min-height:44px;border:1px solid #e2bd7a80;padding:10px 15px;font:600 14px system-ui;border-radius:2px;background:#ffffff08}
+#decision{width:max-content;max-width:92%;display:block;text-align:center}
+#decision button{margin:11px 4px 0}
+#decision.single #sideA,#decision.single #sideB,#decision:not(.single) #commit{display:none}
+#passage button:hover,#decision button:hover,#decision #commit{background:#f7ce89;color:#231b12}
+body.enroute :is(#goal,#mini,#help,#center,#touch,#mark,#pulse,#stam,#notice),body:is(.chooseSide,.crossNow) :is(#touch,#pulse,#mark,#center,#notice),body:is(.autoWalk,.hands) :is(#dash,#act,#stam,#mark,#prompt){visibility:hidden!important}
+body.enroute #ui:before,body.enroute #ui:after{position:fixed;left:0;right:0;height:3.1vh;background:#0e0d0b;content:"";pointer-events:none}
+body.enroute #ui:before{top:0}body.enroute #ui:after{bottom:0}
+body.enroute #sub,body.chooseSide #sub,body.crossNow #sub{bottom:27vh}
+@media(max-width:570px),(max-height:470px){
+#passage,#decision{padding:10px 13px;gap:5px;bottom:5.4%;width:92%}
+#viaName{font-size:9px;letter-spacing:1px}
+#passage strong,#decisionText{font-size:19px}
+#passage button,#decision button{font-size:13px;padding:7px 11px}
+#decision button{margin:7px 3px 0}
+}
+@media(max-height:430px){body:is(.chooseSide,.crossNow,.enroute) #sub{bottom:35vh}#decision{width:max-content}}
+body.justPower #stick,body.justBalance #power,body.assisted:not(.exploring) :is(#help,#dash){visibility:hidden!important}
+#method{padding:7px 10px;display:block;margin:12px auto;border:1px solid #dabc7959;color:var(--gold);font-size:14px}
+body.watching:has(#sub:not([hidden])) #persona{bottom:max(19%,112px)}
+body.watching:has(#sub:not([hidden])) #legend{bottom:max(18%,100px)}
+@media(max-height:480px){body.watching:has(#sub:not([hidden])) :is(#legend,#persona){bottom:24%}}
+
+</style><style>
+#passage #fast{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;white-space:normal;max-width:47%;line-height:1.2;min-width:114px}
+#passage #fast:hover{background:#ffffff08;color:#ffeaca}
+#passage #fast.pressed{background:#f7ce89;color:#231b12}
+body.hands #touch #stick{visibility:visible}
+/* El archivo fotográfico se muestra completo, sin movimiento ni recortes. */
+#film[data-roma]{background:linear-gradient(0deg,#100f0ff2,transparent 40%,transparent 80%,#120e1126)}
+#film[data-roma] #legend{width:88%;left:6%;bottom:10%}
+#film[data-roma] #year{letter-spacing:.14em;line-height:1.55}
+#film[data-roma] #headline{margin:.1em 0;line-height:1.12}
+#archivo{position:absolute;margin:0;text-align:center;left:5vw;top:50%;transform:translateY(-50%);line-height:1}
+#archivo img{border:1px solid #f4d199;outline:4px solid #201b14d9;box-shadow:2px 5px 30px #100b06a8;vertical-align:bottom}
+#archivo figcaption{position:absolute;top:calc(100% + 5px);left:-4px;right:-4px;color:#f9e5ba;background:#151511ef;font:clamp(8px,.85vw,12px)/1.34 Georgia;padding:5px 2px}
+#francisco{width:min(41vh,35vw)}
+#tapices{width:min(84vh,50vw)}
+#film:is([data-roma=pontifice],[data-roma=tapiz]){background:linear-gradient(0deg,#0c1010f5,transparent 62%),linear-gradient(90deg,#17120891,transparent 90%)}
+#film[data-roma=pontifice] #legend{left:calc(min(41vh,35vw) + 10vw);width:calc(85vw - min(41vh,35vw));bottom:15%}
+#film[data-roma=tapiz] #legend{left:calc(min(84vh,50vw) + 9vw);width:calc(86vw - min(84vh,50vw));bottom:15%}
+#film[data-roma=tapiz] #headline{font-size:clamp(20px,3.7vw,57px)}
+body.watching:has(#sub:not([hidden])) #film[data-roma] #legend{bottom:20%}
+@media (max-aspect-ratio:1/1){
+ #archivo{left:50%;top:38%;transform:translate(-50%,-50%)}
+ #francisco{width:min(31vh,78vw)}
+ #tapices{width:min(67vh,90vw)}
+ #film:is([data-roma=pontifice],[data-roma=tapiz]) #legend{width:90%;left:5%;bottom:12%;text-align:center}
+ #film[data-roma] #headline,#film[data-roma=tapiz] #headline{font-size:clamp(20px,6.1vw,34px)}
+ #film[data-roma] #brief{margin:auto}
+ #film[data-roma] #year{font-size:clamp(10px,2.6vw,14px);letter-spacing:.1em}
+ #archivo figcaption{font-size:clamp(9px,1.25vh,12px)}
+ body.watching:has(#sub:not([hidden])) #film[data-roma] #legend{bottom:17%}
+ body.watching:has(#sub:not([hidden])) #film[data-roma] #brief{display:none}
+}
+@media (max-height:540px) and (orientation:landscape){
+ #francisco{width:35vh}#tapices{width:min(72vh,48vw)}
+ #archivo{top:51%}#archivo figcaption{font-size:8px}
+ #film[data-roma] #headline,#film[data-roma=tapiz] #headline{font-size:clamp(19px,5.3vh,29px)}
+ body.watching:has(#sub:not([hidden])) #film[data-roma] #legend{bottom:25%}
+ body.watching:has(#sub:not([hidden])) #film[data-roma] #brief{display:none}
+}
+
+
+/* OFICIOS */
+</style></head><body>
+<canvas id="view" tabindex="0"></canvas><div id="shade"></div>
+<div id="ui" hidden>
+<section id="goal"><div id="chapter" class="kicker"></div><h2 id="title"></h2><div id="task"></div><div id="track"></div><button hidden id="travelStatus" aria-label="Ver recorrido y escala"><span id="kmName"></span><span>Mapa ↗</span><i id="kmLine"></i></button><div id="partyCount" hidden></div></section>
+<div id="tools"><button id="voice" title="Repetir el último diálogo (V)" aria-label="Repetir diálogo"><svg viewBox="0 0 24 24"><path d="M4 11A8 8 0 1 1 6 18M4 5V11H10"/></svg></button><button id="mute" title="Ajustes de sonido (O)" aria-label="Ajustes de sonido"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button id="stop" title="Pausa y controles (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="3"/></svg></button></div>
+<canvas id="mini" width="320" height="320"></canvas><div id="mark"><span></span><i></i></div>
+<div id="help"><kbd>WASD</kbd> Moverse &nbsp; <kbd>Shift</kbd> Correr<br><kbd>Arrastrá</kbd> Cámara &nbsp; <kbd>F</kbd> Orientar<div id="stam"><i></i></div></div>
+<div id="lugares" hidden></div>
+<button id="andar" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15 12 8 19 15M5 21 12 14 19 21"/></svg><span>Avanzar</span></button>
+<div id="center"><div id="orienta" hidden><div id="signal"></div><div id="pasos"></div></div><div id="pulse" hidden><b></b><div></div><small></small></div><div id="tip" hidden></div><div id="bar" hidden><div id="bt"><span></span><strong></strong></div><div id="line"><div id="zone"></div><div id="pin"></div></div><div id="prog"><i></i></div></div><button id="prompt" hidden></button></div>
+<div id="touch"><div id="stick"><i></i></div><button id="act">Acción</button><button id="power">Fuerza</button><button id="dash">Correr</button></div>
+<aside id="passage" hidden><div><span id="viaName"></span><strong id="destName"></strong></div><button id="fast">Acelerar »</button><i id="travelFill"></i></aside>
+<section id="decision" hidden><div id="decisionText"></div><div><button id="sideA">Patio azul</button><button id="sideB">Patio rojo</button><button id="commit">Empezar</button></div></section>
+<div id="pause" hidden><article><div class="tag">Los caminos del valle</div><h2>Viaje en pausa</h2><div hidden id="roadPause"><strong id="roadName"></strong><div id="roadProgress"></div><canvas id="profile" width="840" height="226"></canvas><div id="roadInfo"></div><p id="drivingInfo"></p><p>Recorrido recreado a partir de los <a href="https://santocurabrochero.com.ar/los-viajes-del-santo-cura-brochero/" target="_blank" rel="noopener">viajes del Santuario ↗</a>. Las jornadas, el clima y las paradas se recrean para el juego. Las conversaciones son dramatizaciones.</p></div><button id="returnLamp" hidden>Volver al inicio del farol</button><p>Movete con WASD o las flechas. Arrastrá para girar la cámara y usá la rueda para acercarla. F mira hacia la tarea. E interactúa. Mantené y soltá Espacio para regular la fuerza.</p><p>En el celular, usá la palanca, arrastrá sobre el paisaje y tocá Acción o Fuerza. V repite las voces. M silencia y O abre los ajustes de sonido. Enter omite una escena completa. El progreso se guarda por momento.</p><p>La obra histórica se representa a escala reducida. Vecinos, trabajos y diálogos dramatizados. Planta basada en la reseña del Santuario. Voces de IA argentinas de Generador de Voz, con ajustes para cada personaje. <a href="https://santocurabrochero.com.ar/historia-del-santuario/" target="_blank" rel="noopener">Historia del Santuario ↗</a></p><button id="audioPaused">Sonido</button><button id="method"></button><button id="cc">Subtítulos · No</button> &nbsp; <button id="menu">Inicio</button><br><br><button class="cta" id="resume">Seguir</button> <button id="full" style="margin-left:14px">Pantalla completa</button></article></div>
+</div>
+<div id="enter"><div class="kicker">Córdoba &nbsp; · &nbsp; 1866 — 2016</div><h1>BROCHERO</h1><h2>Los caminos del valle</h2><select id="pick" aria-label="Elegir capítulo"></select><button id="begin" class="cta"><span>Comenzar la historia</span>→</button><button id="audioMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg> Sonido</button><button id="fresh" hidden>Empezar de nuevo</button><p>Viajá con el pueblo. Tomá las riendas en los momentos clave.</p><small>Edición abierta 8.3 &nbsp; · &nbsp; 12 capítulos y un epílogo &nbsp; · &nbsp; Voces argentinas con IA · Diálogos dramatizados.</small></div>
+<div id="film" hidden>
+<figure id="archivo" hidden>
+<img id="francisco" src="@@francisco@@" hidden alt="Papa Francisco saludando al público en Filadelfia, 2015">
+<img id="tapices" src="@@tapices@@" hidden alt="Ilustración de San Pedro y las sierras de Córdoba.">
+<figcaption>Roma · 16 de octubre de 2016</figcaption>
+</figure>
+<aside id="persona" hidden>
+<img id="cat" alt="Retrato histórico de Catalina de María Rodríguez" src="@@cat@@"><img id="gob" alt="Retrato histórico de Miguel Juárez Celman" src="@@gob@@">
+<div><small id="funcion"></small><strong id="quien"></strong><span id="epoca"></span></div>
+</aside><div id="legend"><b id="year"></b><div id="headline"></div><div id="brief"></div></div><button id="audioFilm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h2m4 0h12"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg> Sonido</button><button id="skip">Omitir escena &nbsp; ↵</button></div><div id="sub" hidden></div><div id="setback" role="status" aria-live="polite" hidden><div><strong></strong><span></span></div><i></i></div><div id="loading">Preparando la obra…</div>
+<dialog id="soundBoard" aria-labelledby="mixHeading">
+ <div class="headMix">
+  <div class="kicker">BROCHERO &nbsp; · &nbsp; LOS CAMINOS DEL VALLE</div>
+  <h2 id="mixHeading">Sonido</h2>
+  <button id="audioX" aria-label="Cerrar ajustes de sonido">×</button>
+ </div>
+ <div class="scoreInfo"><span aria-hidden="true">♫</span><div><small>MÚSICA DEL CAPÍTULO</small><strong id="nowPlaying">Luz del atrio</strong></div><button id="off" aria-pressed="false">Silenciar todo</button></div>
+ <section id="sliders"><div class="mixRow"><label for="vol-total">General</label><span></span><output id="value-total" for="vol-total"></output><input id="vol-total" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="mixRow"><label for="vol-music">Música</label><span></span><output id="value-music" for="vol-music"></output><input id="vol-music" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="mixRow"><label for="vol-voices">Voces</label><button class="sample" id="tryVoice" aria-label="Probar voces">Probar</button><output id="value-voices" for="vol-voices"></output><input id="vol-voices" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="mixRow"><label for="vol-effects">Efectos</label><button class="sample" id="tryEffects" aria-label="Probar efectos">Probar</button><output id="value-effects" for="vol-effects"></output><input id="vol-effects" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="mixRow"><label for="vol-world">Ambiente</label><button class="sample" id="tryWorld" aria-label="Probar ambiente">Probar</button><output id="value-world" for="vol-world"></output><input id="vol-world" type="range" min="0" max="100" step="1" value="0"></div>
+</section>
+ <label for="dub" class="duck"><input id="dub" type="checkbox" checked><i></i><span>Bajar la música durante las voces</span></label>
+ <div id="saveAudio" role="status">Los cambios se guardan automáticamente</div>
+ <div class="soundFoot"><button id="audioDefault">Restablecer</button><button id="audioDone">Listo</button></div>
+</dialog>
+
+<script>
+/* DEPS */
+/* CODE */
+</script></body></html>

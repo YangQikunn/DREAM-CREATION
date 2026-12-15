@@ -1,0 +1,59 @@
+九龍寨城 ｜ KOWLOON — 坐入啲
+Prototype 04A.4 · 有嘢郁
+
+An original first-person horror vignette inspired by Kowloon Walled City.
+Set on a fictional rainy night in Hong Kong, 14 March 1989.
+Shops, phone numbers, events and voices are fictional.
+
+The game runs locally in your browser using Three.js and Web Audio.
+Shop signs, handbills, the shop dial and price tags use baked lettering.
+The title artwork and some surface textures were generated with OpenAI image generation.
+Cantonese voices designed with Fish Audio. 53 Drama 3 clips from 04A.2 and 88 voice-design sample edits for 04A.3. All broadcasts are fictional.
+https://fish.audio/
+Laughter recordings (edited, retimed and mixed for the rooms)
+ezwa   Bursting out laughing, public domain via PDSounds
+https://commons.wikimedia.org/wiki/File:Bursting_out_laughing.ogg
+sagetyrtle   Laughter(s), CC0 1.0
+https://commons.wikimedia.org/wiki/File:Laughter%28s%29.ogg
+ezwa   Laughter and clearing voice, public domain via PDSounds
+https://commons.wikimedia.org/wiki/File:Laughter_and_clearing_voice.ogg
+
+Selected CC0 surface scans from Poly Haven
+https://polyhaven.com/license
+
+Amal Kumar   Worn Mossy Plasterwall
+Dimitrios Savva and Rico Cilliers   Concrete Wall 003
+Rob Tuytel   Damaged Concrete Floor 02, Green Metal Rust, Concrete Floor Damaged 01
+Dario Barresi and Dimitrios Savva   Painted Concrete
+Dimitrios Savva   Peeling Painted Wall
+Dimitrios Savva and Rico Cilliers   Rusty Metal 02
+Dimitrios Savva and Jarod Guest   Wood Table Worn
+Amal Kumar   Rusty Metal 04
+Charlotte Baglioni   Rusty Metal Shutter
+Dario Barresi   Asphalt 02
+Jenelle van Heerden and Sergej Majboroda   Long White Tiles
+
+Three.js
+https://threejs.org/
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
