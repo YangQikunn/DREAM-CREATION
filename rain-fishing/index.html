@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雨中摸鱼 · 河畔垂钓</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+ <div id="world"><img alt="冷雨里，钓客们静坐河边，对岸办公楼灯火通明。" src="river.png" draggable="false"></div>
+ <canvas id="weather" aria-hidden="true"></canvas>
+ <div id="shade"></div>
+ <nav>
+  <button id="book" aria-label="鱼谱"><i data-icon="book"></i>鱼谱</button>
+  <button id="sound" aria-label="关闭声音"><i data-icon="audio"></i></button>
+  <button id="help" aria-label="玩法说明"><i data-icon="help"></i></button>
+  <button id="pause" aria-label="暂停" hidden><i data-icon="pause"></i></button>
+ </nav>
+ <section id="title">
+  <h1 aria-label="雨中摸鱼"><canvas id="logo" width="87" height="22"></canvas></h1>
+  <p>楼上忙着加班，楼下等鱼上钩。</p>
+ </section>
+ <aside id="info"><i data-icon="rain"></i><span>小雨</span><b>8°C</b><em></em><b>18:30</b></aside>
+ <div id="hud" hidden></div>
+ <div id="message" hidden></div>
+ <div id="signal" hidden></div>
+ <div id="dock">
+  <div id="prompt" aria-live="polite"></div>
+  <div id="meters" hidden>
+   <div>张力<div class="track"><div id="stress"></div></div></div>
+   <div>收线<div class="track"><div id="reel"></div></div></div>
+  </div>
+  <div id="buttons">
+   <button id="prev" aria-label="上一个钓点" hidden>◀</button>
+   <button id="action" class="gold"><i data-icon="play"></i>开始钓鱼</button>
+   <button id="after" aria-label="下一个钓点" hidden>▶</button>
+  </div>
+  <div id="hint"></div>
+ </div>
+ <div id="veil" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading" id="panel"></section></div>
+</main>
+<script src="game.js"></script>
+<script src="scene.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
