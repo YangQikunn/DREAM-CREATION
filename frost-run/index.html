@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1229">
+<title>雪夜狂飙 · FROST RUN</title>
+<link rel="stylesheet" href="style.css">
+<body data-mode="title">
+<canvas id="scene" aria-label="北港雪夜街区"></canvas>
+<div id="shade"></div>
+<div class="toolbar">
+<a href="../" id="back" aria-label="返回游戏中心"><svg viewBox="0 0 24 24"><path d="M19 12H4M11 5l-7 7 7 7"/></svg></a>
+<button id="sound" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q3 4 0 8m3-11q6 7 0 14"/><path id="off" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></svg></button>
+</div>
+<div id="title">
+  <h1><canvas width="102" height="26" id="logo" aria-label="雪夜狂飙"></canvas><span>FROST RUN</span></h1>
+  <div class="launch">
+    <div id="record"></div>
+    <button class="gold" id="start"><i></i>开始追逐</button>
+    <p>点亮 5 个信标，甩开警车冲出封锁</p>
+    <button class="link" id="help">驾驶指南</button>
+  </div>
+</div>
+<div id="hud">
+  <div class="meters"><div id="health"></div><b id="count"></b> <span id="clock"></span></div>
+  <canvas id="map" width="98" height="98"></canvas>
+  <div id="notice"></div><div id="hint"></div>
+  <div id="stick"><div></div></div><button id="drift">漂移</button>
+</div>
+<div id="modal">
+  <div class="box">
+    <div class="tag">FROST RUN</div>
+    <h2 id="headline"></h2>
+    <div id="detail"></div>
+    <button class="gold" id="primary"></button>
+    <button class="link" id="home">返回标题</button>
+  </div>
+</div>
+<script src="drive.js"></script>
+<script src="city.js"></script>
+<script src="game.js"></script>
+</body></html>
