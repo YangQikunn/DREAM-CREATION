@@ -119,8 +119,9 @@
   {
     "title": "霓虹双拳",
     "genre": "像素动作",
-    "blurb": "走上霓虹街头，用拳脚和跳跃迎战对手。",
+    "blurb": "从夜市打到天际拳馆。踢破蓝盾，躲开冲锋，跳过地波，挑战八个街区的三位首领。",
     "url": "neon-brawl/",
+    "cover": "neon-brawl/mobile.jpg",
     "theme": "neon",
     "word": "NEON BRAWL"
   },

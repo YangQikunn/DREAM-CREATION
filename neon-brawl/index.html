@@ -1,4 +1,80 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霓虹双拳 · 像素街机</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>霓虹双拳 · 八街区</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101220;color:#ffedbc;font:16px "Microsoft YaHei",sans-serif;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;background:#151625;border-block:1px solid #424053;gap:10px}header strong{font:900 20px monospace;letter-spacing:.12em;color:#ffbd56}a,button{color:inherit}button{background:#29273a;border:1px solid #605369;padding:8px 12px;font-weight:bold;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #ffe480}main{position:relative;overflow:hidden}canvas{width:100%;height:100%;image-rendering:pixelated;display:block}section{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding:4vw 8vw;background:linear-gradient(90deg,#10101eea,#10101ec9 33%,transparent 69%)}small{color:#70e7cf;letter-spacing:.22em;font:bold 14px monospace}h1{font:1000 clamp(44px,6.8vw,100px)/1.1 serif;letter-spacing:.04em;color:#ffd37f;text-shadow:4px 4px #b54449;margin:10px 0}p{color:#eedcca;margin:8px 0 20px}.roles{display:flex;gap:6px}.roles button{display:grid;justify-items:center;gap:4px}.roles i{width:48px;height:48px;background-size:192px;image-rendering:pixelated}.roles [aria-pressed=true]{border:2px solid #ffcc69;color:#ffcd75}.go{background:#ffb455;color:#261c28;border:0;box-shadow:4px 4px #a84943;margin-top:18px;font-size:18px;padding:11px 27px}#hud{position:absolute;top:12px;left:3%;padding:8px 12px;background:#171728e8;color:#ffc972;font-weight:bold}meter{width:100px;accent-color:#5ad4a4}footer{font-size:14px}#pad{display:flex;justify-content:space-between;position:absolute;bottom:10px;width:100%;padding:0 2vw;pointer-events:none}#pad button{pointer-events:auto;user-select:none;background:#23263dcf;margin:1px} [hidden]{display:none!important}@media(pointer:fine){#pad{display:none}}@media(max-height:520px){header,footer{padding:4px 3vw}.roles i{width:28px;height:28px;background-size:112px}p{margin:4px 0}.go{margin-top:8px}h1{margin:3px 0;font-size:42px}}@media(max-width:620px){section{padding:5vw;background:linear-gradient(90deg,#131222dd,#13122299,transparent)}footer{font-size:12px}}
-</style><header><strong>▦ NEON BRAWL</strong><button id="pause">暂停 / 继续</button></header><main><canvas id="scene"></canvas><div id="hud" hidden><span id="label"></span>　<meter id="hp" max="100" value="100"></meter>　<span id="score"></span></div><section id="panel"><small id="tag">NIGHT SHIFT ARCADE</small><h1 id="title">霓虹双拳</h1><p id="desc">选一位街头搭档，从夜市一路打到码头。</p><div class="roles" id="roles"></div><button class="go" id="go">开始闯关</button></section><div id="pad" hidden><div><button data-k="a">◀</button><button data-k="w">▲</button><button data-k="s">▼</button><button data-k="d">▶</button></div><div><button data-k="j">拳</button><button data-k="k">踢</button><button data-k="l">跳</button></div></div></main><footer><span>WASD / 方向键 移动　 J 出拳　 K 踢击　 L 跳跃</span><a href="../index.html">云上邮路</a></footer><script src="brawl.js"></script></html>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0b20;color:#fff1cd;font:16px "Microsoft YaHei",sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overscroll-behavior:none}
+header,footer,nav,.row,#actions{display:flex;align-items:center;gap:10px}
+header,footer{padding:10px 3vw;justify-content:space-between;background:#151329;border-block:1px solid #483354}
+header strong{font:900 20px monospace;letter-spacing:.1em;color:#ffca65}
+header strong:before{content:"/// ";color:#ff547d}
+a,button{color:inherit}
+a{font-weight:700;text-underline-offset:4px}
+button{background:#282341;border:1px solid #70557b;border-radius:3px;padding:8px 14px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,button:enabled:hover{outline:2px solid #ffe17b;outline-offset:2px}
+main{position:relative;overflow:hidden}
+canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+section{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,#0c0922f7,#110d2bd6 34%,transparent 76%);overflow:auto}
+.sheet{padding:18px 6vw;margin:auto 0;max-width:100%}
+small{color:#72ffec;letter-spacing:.18em;font:bold 14px monospace}
+h1{font:1000 clamp(42px,min(7vw,11vh),108px)/1.1 "Microsoft YaHei",sans-serif;letter-spacing:.035em;color:#ffe895;text-shadow:0 4px #dc5446,4px 7px #812557;transform:skew(-7deg);margin:12px 0 16px}
+p{color:#f8e9e6;margin:8px 0 16px;max-width:29em;line-height:1.5}
+#roles{display:flex;gap:7px}
+#roles button{display:grid;justify-items:center;gap:4px;min-width:88px;padding:5px 10px 9px;background:#191633ee}
+#roles i{width:58px;height:58px;background-size:400%;image-rendering:pixelated}
+#roles [aria-pressed=true],#levels [aria-pressed=true]{border-color:#ffcf63;color:#ffdc8d;background:#472940;box-shadow:inset 0 -3px #fd9c4c}
+#levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+#levels button{font-size:14px;padding:9px 6px}
+#levels b{display:block;font:700 12px monospace;color:#78e7dd;margin-bottom:3px}
+#actions{margin-top:18px}
+#go{background:#ffc059;color:#261329;border:0;box-shadow:3px 4px #ac394d;font-size:18px;padding:11px 26px}
+#hud{position:absolute;top:12px;left:3%;right:3%;display:flex;justify-content:space-between;align-items:start;gap:6px;pointer-events:none}
+.stats,#score{background:#100f28eb;border-left:4px solid #65f9da;padding:8px 12px;font-size:14px;font-weight:bold}
+#score{border-color:#ff6884;text-align:right;color:#ffce72;font:700 18px monospace}
+#hp{height:8px;background:#533047;margin-top:6px}
+#hp i{display:block;height:100%;background:#55efc5}
+#tip{font-size:14px;position:absolute;top:84px;left:50%;transform:translateX(-50%);padding:5px 12px;background:#170e2ae0;color:#ffdc84;white-space:nowrap}
+footer{font-size:14px;color:#dfd6ea}
+#pad{display:none;justify-content:space-between;gap:5px;padding:5px 2vw;background:#100f27;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button{min-width:42px;height:42px;padding:6px;touch-action:none;font-size:17px}
+#pad button.active{background:#bb3466}
+#pad .row{gap:4px}
+#pad .row:last-child button{color:#ffdb8d;border-color:#ca6671}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:740px){#pad{display:flex}body{grid-template-rows:auto minmax(0,1fr) auto auto}footer{display:none}main{grid-row:2}#pad{grid-row:3}}
+@media(max-height:550px),(max-width:620px){
+header,footer{padding:4px 3vw}header strong{font-size:15px}button{padding:6px 8px}nav{gap:5px}
+.sheet{padding:9px 4vw}h1{margin:4px 0 9px;font-size:36px}p{font-size:13px;margin:5px 0 8px}small{font-size:11px}
+#roles i{width:32px;height:32px}#roles button{font-size:12px;min-width:76px;padding:3px 5px 5px}
+#levels{margin:7px 0;gap:4px}#levels button{font-size:12px;padding:5px 3px}#actions{margin-top:8px}#go{font-size:15px;padding:7px 18px}
+#hud{top:5px}.stats,#score{font-size:12px;padding:4px 7px}#tip{top:48px;font-size:12px}
+#pad button{min-width:clamp(34px,10vw,58px)}
+}
+@media(max-width:550px){header strong{font-size:12px}nav button,nav a{font-size:12px}.sheet{width:100%;background:#120d2cd9}#pad .row{gap:2px}}
+</style>
+</head>
+<body>
+<header><strong>NEON BRAWL</strong><nav><a href="../">游戏中心</a><button id="sound">音效 开</button><button id="pause" disabled>暂停</button></nav></header>
+<main>
+<canvas id="scene" aria-label="霓虹街头格斗场"></canvas>
+<div id="hud" hidden><div class="stats"><div id="label"></div><div id="hp"><i></i></div></div><div id="score"></div></div>
+<div id="tip" hidden></div>
+<section id="panel"><div class="sheet">
+<small id="tag"></small><h1 id="title"></h1><p id="desc"></p>
+<div id="roles" aria-label="选择角色"></div>
+<div id="levels" aria-label="选择已解锁的街区"></div>
+<div id="actions"><button id="go">开始闯关</button><button id="other">选择关卡</button></div>
+</div></section>
+</main>
+<div id="pad" hidden>
+<div class="row"><button data-k="a">◀</button><button data-k="w">▲</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
+<div class="row"><button data-k="j">拳</button><button data-k="k">踢</button><button data-k="l">跳</button></div>
+</div>
+<footer><span>WASD / 方向键　移动　　J　出拳　　K　踢击　　L　跳跃</span><span>Esc　暂停</span></footer>
+<script src="./street.js"></script>
+<script src="./brawl.js"></script>
+</body></html>
